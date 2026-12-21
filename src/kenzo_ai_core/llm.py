@@ -42,8 +42,10 @@ def generate_completion(
         raise LLMNotConfigured("LLM API key and model must be configured securely.")
 
     base_url = provider_settings.llm_base_url.rstrip("/")
-    if provider_settings.environment.strip().lower() in {"production", "prod"}:
-        if not base_url.startswith("https://"):
+    if (
+        provider_settings.environment.strip().lower() in {"production", "prod"}
+        and not base_url.startswith("https://")
+    ):
             raise LLMNotConfigured("Production model endpoints must use HTTPS.")
 
     user_content = prompt
