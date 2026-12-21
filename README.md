@@ -8,6 +8,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 
 - API FastAPI com endpoints de saúde.
 - Cadastro e consulta de capacidades em SQLite.
+- Mapa Mestre da Automação com componentes versionados e estados de evidência CONFIRMADO, INFERIDO e NÃO RECUPERADO; ainda depende de dados reais/exportações do MUSE.
 - Proteção contra sobrescrita silenciosa de um identificador de inventário.
 - Orquestrador inicial que coordena Guardião e Auditor.
 - Auditoria de lacunas de documentação e verificação da linha de base.
@@ -40,9 +41,11 @@ A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa:
 - `POST /api/v1/inventory` — registra uma capacidade; IDs duplicados retornam conflito, sem sobrescrever o registro.
 - `GET /api/v1/inventory` — lista o inventário persistido.
 - `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
+- `POST /api/v1/automation/components` — registra uma versão de componente com fonte e estado da evidência.
+- `GET /api/v1/automation/components` — lista componentes atuais; `?component_id=...` recupera o histórico.
 - `POST /api/v1/memories` — grava uma memória com proveniência; repetir o mesmo ID cria nova versão sem apagar o histórico.
 - `GET /api/v1/memories` — lista o histórico; aceita `?memory_id=...` para filtrar.
-- `POST /mcp` — MCP Streamable HTTP somente leitura/auditoria (`kenzo_health`, `kenzo_list_inventory`, `kenzo_list_memories`, `kenzo_run_audit`). Ver [docs/MCP.md](docs/MCP.md).
+- `POST /mcp` — MCP Streamable HTTP somente leitura/auditoria (`kenzo_health`, `kenzo_list_inventory`, `kenzo_list_automation_map`, `kenzo_list_memories`, `kenzo_run_audit`). Ver [docs/MCP.md](docs/MCP.md).
 
 `/api/v1/*` e `/mcp` exigem Bearer token quando configurado (`KENZO_API_BEARER_TOKEN` / `KENZO_MCP_BEARER_TOKEN`); em produção sem token, respondem `503`. `GET /health` é público.
 
@@ -73,4 +76,4 @@ docs/                    arquitetura, memória e multiagentes
 5. Segredos ficam em variáveis de ambiente ou cofres apropriados, nunca no Git.
 6. Ferramentas externas operam com permissões explícitas e mínimas.
 
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md).
+Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md) e [docs/AUTOMATION_MAP.md](docs/AUTOMATION_MAP.md).

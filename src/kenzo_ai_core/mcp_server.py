@@ -1,16 +1,7 @@
 """KENZO AI CORE — MCP Streamable HTTP layer (read/audit only).
 
-Two modes share the same JSON-RPC handling and tool allowlist:
-
-- Integrated: ``POST /mcp`` inside the FastAPI app (see ``main.py``), calling
-  the local storage/audit functions directly. This is the deployable mode:
-  one HTTPS service, no proxy hop.
-- Standalone: ``python -m kenzo_ai_core.mcp_server`` proxies the same tools
-  to a separately running REST API (``KENZO_CORE_UPSTREAM``).
-
-No write tools are exposed in either mode. Auth is a Bearer token read from
-``KENZO_MCP_BEARER_TOKEN`` at request time; anonymous access is only possible
-on localhost when ``KENZO_MCP_ALLOW_ANONYMOUS_LOCAL=1`` (development only).
+The integrated FastAPI endpoint and standalone proxy expose the same
+read-only tool allowlist. No MCP tool can write to the automation.
 """
 
 import hmac
@@ -35,6 +26,14 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "kenzo_list_inventory",
         "description": "Lista inventário persistido (leitura).",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "kenzo_list_automation_map",
+        "description": (
+            "Lista os componentes conhecidos da automação, com status de evidência "
+            "confirmado, inferido ou não recuperado (leitura)."
+        ),
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
@@ -74,6 +73,7 @@ def _validate_args(name: str, args: dict[str, Any]) -> None:
 def local_call_tool(name: str, args: dict[str, Any], db_path: Path) -> Any:
     """Execute a read/audit tool against the local store (integrated mode)."""
     from kenzo_ai_core import __version__
+    from kenzo_ai_core.automation_map import list_current_components
     from kenzo_ai_core.memory import list_memories
     from kenzo_ai_core.orchestrator import Orchestrator
     from kenzo_ai_core.storage import list_inventory
@@ -83,10 +83,11 @@ def local_call_tool(name: str, args: dict[str, Any], db_path: Path) -> Any:
         return {"status": "healthy", "version": __version__, "readonly": True}
     if name == "kenzo_list_inventory":
         return [item.model_dump() for item in list_inventory(db_path)]
+    if name == "kenzo_list_automation_map":
+        return [item.model_dump() for item in list_current_components(db_path)]
     if name == "kenzo_list_memories":
         records = list_memories(db_path, args.get("memory_id") or None)
         return [record.model_dump() for record in records]
-    # kenzo_run_audit
     report = Orchestrator().run_inventory_audit(list_inventory(db_path))
     return report.model_dump()
 
@@ -115,6 +116,8 @@ def proxy_call_tool(name: str, args: dict[str, Any]) -> Any:
         return _upstream("GET", "/health")
     if name == "kenzo_list_inventory":
         return _upstream("GET", "/api/v1/inventory")
+    if name == "kenzo_list_automation_map":
+        return _upstream("GET", "/api/v1/automation/components")
     if name == "kenzo_list_memories":
         memory_id = args.get("memory_id")
         suffix = f"?memory_id={urllib.parse.quote(memory_id)}" if memory_id else ""
@@ -134,7 +137,7 @@ def handle_rpc(msg: dict[str, Any], executor: ToolExecutor) -> dict[str, Any] | 
             "result": {
                 "protocolVersion": params.get("protocolVersion", "2025-03-26"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "KENZO AI CORE", "version": "0.2.0-mcp-readonly"},
+                "serverInfo": {"name": "KENZO AI CORE", "version": "0.3.0-automation-map"},
             },
         }
     if method == "ping":
@@ -164,7 +167,7 @@ def handle_rpc(msg: dict[str, Any], executor: ToolExecutor) -> dict[str, Any] | 
             },
         }
     if msg_id is None:
-        return None  # notification: no response
+        return None
     return {
         "jsonrpc": "2.0",
         "id": msg_id,

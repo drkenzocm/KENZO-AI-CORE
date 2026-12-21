@@ -1,7 +1,7 @@
 # KENZO AI CORE — camada MCP (leitura/auditoria)
 
 O MCP roda **integrado ao próprio serviço**: `POST /mcp` na mesma aplicação
-FastAPI, chamando as funções locais de inventário, memória e auditoria.
+FastAPI, chamando as funções locais de inventário, mapa da automação, memória e auditoria.
 Um único deploy HTTPS expõe REST + MCP. O modo standalone
 (`python -m kenzo_ai_core.mcp_server`, proxy para `KENZO_CORE_UPSTREAM`)
 continua disponível para desenvolvimento.
@@ -13,6 +13,7 @@ alterada por esta camada.
 
 - `kenzo_health` — saúde e versão do serviço.
 - `kenzo_list_inventory` — inventário persistido.
+- `kenzo_list_automation_map` — componentes atuais da automação, com status e fonte de evidência.
 - `kenzo_list_memories` — memórias, filtro opcional `memory_id`.
 - `kenzo_run_audit` — auditoria determinística sobre o inventário cadastrado;
   não altera a automação. Inventário vazio retorna alerta explícito.
