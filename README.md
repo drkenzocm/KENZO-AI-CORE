@@ -13,6 +13,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Orquestrador inicial que coordena Guardião e Auditor.
 - Auditoria de lacunas de documentação e verificação da linha de base.
 - Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
+- Aplicativo PWA instalável (computador e smartphone) em `/app`, com telas da Central e leitura/auditoria via MCP; ver [docs/APP.md](docs/APP.md).
 - Camada MCP Streamable HTTP integrada (`POST /mcp`), somente leitura/auditoria, com autenticação Bearer; deploy ainda não realizado (preparação em [docs/DEPLOY.md](docs/DEPLOY.md)).
 - Integração operacional com MUSE e conexão com LLM ainda não implementadas; o Core não tem acesso comprovado ao ambiente ativo da automação.
 
@@ -33,7 +34,7 @@ pip install -e ".[dev]"
 uvicorn kenzo_ai_core.main:app --reload
 ```
 
-A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa: `/docs`.
+A API ficará disponível em `http://127.0.0.1:8000`. Aplicativo: `/app`. Documentação interativa: `/docs`.
 
 ## Endpoints iniciais
 
