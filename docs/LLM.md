@@ -24,7 +24,10 @@ POST /api/v1/assistant/consult recebe prompt e contexto opcional. Exige a autent
 
 - Esta consulta é somente leitura; não executa alterações na automação.
 - O prompt de sistema orienta o modelo a trabalhar apenas com a automação-alvo e distinguir CONFIRMADO, INFERIDO e NÃO RECUPERADO.
-- O adaptador não concede acesso ao MUSE, GitHub, banco ou ferramentas externas.
+- O assistente monta contexto a partir do inventário, do Mapa Mestre e da última versão elegível do Castelo de Memória, diretamente no banco local do Core.
+- Memórias marcadas como sensíveis ou fora do escopo assistant/orchestrator são excluídas do contexto enviado ao modelo.
+- A seleção atual é lexical e limitada; ainda não é busca semântica/RAG.
+- O adaptador não concede acesso ao MUSE, GitHub ou ferramentas externas.
 - A resposta do modelo não é evidência de que uma ação foi executada ou de que um dado está confirmado.
 - Antes de habilitar qualquer provedor, o proprietário deve verificar modelo, preço, política de retenção de dados e limites de uso diretamente com o fornecedor.
-- O próximo passo de arquitetura é conectar o adaptador ao orquestrador multiagente, mantendo permissões e trilha de auditoria.
+- O próximo passo é conectar o assistente ao orquestrador multiagente, mantendo permissões, trilha de auditoria e aprovação humana.
