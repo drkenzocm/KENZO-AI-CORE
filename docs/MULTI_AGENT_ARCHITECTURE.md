@@ -4,6 +4,10 @@
 
 O KENZO AI CORE será coordenado por um sistema multiagente. Agentes especializados colaboram por meio de tarefas, mensagens estruturadas e artefatos compartilhados, sob um orquestrador central. A especialização não elimina a responsabilidade global de preservar todas as funções existentes da automação.
 
+## Sistema que os agentes devem servir
+
+Os agentes existem para compreender e evoluir a automação principal do usuário — CLÍNICA MARKETING MESTRE UNIVERSAL, atualmente estruturada no MUSE — e não para operar como agentes genéricos sem contexto de negócio. Cada tarefa deve indicar o módulo, fluxo ou capacidade da automação afetada. Quando a evidência do sistema-alvo não estiver disponível, o agente deve solicitar ou localizar a exportação/documentação necessária e registrar a lacuna; nunca inventar a configuração real.
+
 ## Topologia
 
 **Orquestrador Central** controla o ciclo de vida das tarefas, delegação, prioridades, limites, permissões, aprovações e consolidação dos resultados. Agentes não criam hierarquias paralelas nem executam ações fora do escopo concedido.
@@ -40,6 +44,8 @@ A lista é uma topologia inicial, não uma obrigação de executar doze modelos 
 11. Memória e Documentador registram decisões, alterações e resultados.
 
 ## Contrato de tarefa entre agentes
+
+Além dos campos gerais, cada tarefa ligada à automação deve conter `target_system`, `target_component`, `source_evidence` e `environment` (documentação, cópia de teste ou produção). Tarefas sem componente-alvo ou evidência suficiente podem pesquisar e propor, mas não podem modificar o sistema.
 
 Toda tarefa deve declarar:
 - task_id e objetivo;
