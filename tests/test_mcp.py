@@ -152,3 +152,21 @@ def test_handle_rpc_rejects_unexpected_arguments(tmp_path: Path) -> None:
     )
     assert response is not None
     assert response["result"]["isError"] is True
+
+
+def test_mcp_lists_automation_map_readonly_tool(client: TestClient) -> None:
+    tools = rpc(client, {"jsonrpc": "2.0", "id": 10, "method": "tools/list"})
+    names = [tool["name"] for tool in tools.json()["result"]["tools"]]
+    assert "kenzo_list_automation_map" in names
+
+    result = rpc(
+        client,
+        {
+            "jsonrpc": "2.0",
+            "id": 11,
+            "method": "tools/call",
+            "params": {"name": "kenzo_list_automation_map", "arguments": {}},
+        },
+    )
+    assert result.json()["result"]["isError"] is False
+    assert result.json()["result"]["structuredContent"]["items"] == []
