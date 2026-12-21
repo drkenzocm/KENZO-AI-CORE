@@ -84,6 +84,8 @@ def test_api_rejects_confirmed_component_without_source(
     monkeypatch.setattr(main_module.settings, "api_bearer_token", "")
     client = TestClient(app)
 
-    payload = component(evidence_status="confirmed", evidence_source="").model_dump()
+    payload = component().model_dump()
+    payload["evidence_status"] = "confirmed"
+    payload["evidence_source"] = ""
     response = client.post("/api/v1/automation/components", json=payload)
     assert response.status_code == 422
