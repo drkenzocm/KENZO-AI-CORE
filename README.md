@@ -14,8 +14,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Auditoria de lacunas de documentação e verificação da linha de base.
 - Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
 - Camada MCP Streamable HTTP integrada (`POST /mcp`), somente leitura/auditoria, com autenticação Bearer; deploy ainda não realizado (preparação em [docs/DEPLOY.md](docs/DEPLOY.md)).
-- Adaptador inicial para provedores LLM compatíveis com OpenAI, desativado por padrão; nenhum provedor ou modelo foi configurado e o adaptador ainda não está conectado ao orquestrador multiagente.
-- Integração operacional com MUSE ainda não implementada; o Core não tem acesso comprovado ao ambiente ativo da automação.
+- Integração operacional com MUSE e conexão com LLM ainda não implementadas; o Core não tem acesso comprovado ao ambiente ativo da automação.
 
 **Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
 
@@ -42,7 +41,6 @@ A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa:
 - `POST /api/v1/inventory` — registra uma capacidade; IDs duplicados retornam conflito, sem sobrescrever o registro.
 - `GET /api/v1/inventory` — lista o inventário persistido.
 - `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
-- `POST /api/v1/assistant/consult` — consulta um modelo configurado; exige API autenticada e permanece indisponível (503) até a configuração do provedor.
 - `POST /api/v1/automation/components` — registra uma versão de componente com fonte e estado da evidência.
 - `GET /api/v1/automation/components` — lista componentes atuais; `?component_id=...` recupera o histórico.
 - `POST /api/v1/memories` — grava uma memória com proveniência; repetir o mesmo ID cria nova versão sem apagar o histórico.
@@ -78,4 +76,4 @@ docs/                    arquitetura, memória e multiagentes
 5. Segredos ficam em variáveis de ambiente ou cofres apropriados, nunca no Git.
 6. Ferramentas externas operam com permissões explícitas e mínimas.
 
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) , [docs/DEPLOY.md](docs/DEPLOY.md), [docs/AUTOMATION_MAP.md](docs/AUTOMATION_MAP.md) e [docs/LLM.md](docs/LLM.md).
+Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md) e [docs/AUTOMATION_MAP.md](docs/AUTOMATION_MAP.md), [docs/CROSS_PLATFORM_APP_ARCHITECTURE.md](docs/CROSS_PLATFORM_APP_ARCHITECTURE.md) e [docs/LLM.md](docs/LLM.md).
