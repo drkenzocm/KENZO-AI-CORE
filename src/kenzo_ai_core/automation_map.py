@@ -22,20 +22,19 @@ def save_component(
     component: AutomationComponentInput, db_path: Path
 ) -> AutomationComponent:
     """Append a version; never overwrite or delete an earlier component record."""
-    with closing(_connect(db_path)) as connection:
-        with connection:
-            row = connection.execute(
+    with closing(_connect(db_path)) as connection, connection:
+        row = connection.execute(
                 "SELECT COALESCE(MAX(version), 0) FROM automation_components "
                 "WHERE component_id = ?",
                 (component.component_id,),
             ).fetchone()
-            version = int(row[0]) + 1
-            stored = AutomationComponent(**component.model_dump(), version=version)
-            connection.execute(
-                "INSERT INTO automation_components "
-                "(component_id, version, payload) VALUES (?, ?, ?)",
-                (stored.component_id, stored.version, stored.model_dump_json()),
-            )
+        version = int(row[0]) + 1
+        stored = AutomationComponent(**component.model_dump(), version=version)
+        connection.execute(
+            "INSERT INTO automation_components "
+            "(component_id, version, payload) VALUES (?, ?, ?)",
+            (stored.component_id, stored.version, stored.model_dump_json()),
+        )
     return stored
 
 
