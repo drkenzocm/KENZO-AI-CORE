@@ -6,8 +6,8 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-import kenzo_ai_core.main as main_module
 import kenzo_ai_core.llm as llm_module
+import kenzo_ai_core.main as main_module
 from kenzo_ai_core.config import Settings
 from kenzo_ai_core.llm import (
     LLMNotConfigured,
