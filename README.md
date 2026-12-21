@@ -2,18 +2,19 @@
 
 Núcleo de inteligência artificial do ecossistema KENZO OS.
 
-O projeto começa como uma base modular, auditável e independente de fornecedor de modelos. A primeira entrega estabelece a aplicação executável, configuração por ambiente, endpoint de saúde, testes e documentação arquitetural.
+O projeto está sendo desenvolvido incrementalmente, com preservação funcional como requisito central. A primeira etapa operacional inclui API, inventário persistente e uma auditoria determinística inicial com dois agentes: Guardião de Funcionalidades e Auditor.
 
-## Objetivos de longo prazo
+## Estado atual
 
-- Orquestrar tarefas e fluxos de trabalho.
-- Integrar modelos de IA por meio de adaptadores substituíveis.
-- Disponibilizar ferramentas com permissões explícitas.
-- Manter memória e recuperação de conhecimento (RAG) com rastreabilidade.
-- Coordenar módulos especializados.
-- Integrar-se futuramente ao MUSE e ao KENZO OS.
+- API FastAPI com endpoints de saúde.
+- Cadastro e consulta de capacidades em SQLite.
+- Proteção contra sobrescrita silenciosa de um identificador de inventário.
+- Orquestrador inicial que coordena Guardião e Auditor.
+- Auditoria de lacunas de documentação e verificação da linha de base.
+- Castelo de Memória e arquitetura multiagente completos como especificações; memória de longo prazo e demais agentes ainda serão implementados.
+- Integração MUSE e conexão com LLM ainda não implementadas.
 
-Essas capacidades serão implementadas por etapas. Este repositório inicial não declara que elas já estejam operacionais.
+**Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
 
 ## Requisitos
 
@@ -24,7 +25,7 @@ Essas capacidades serão implementadas por etapas. Este repositório inicial nã
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
 uvicorn kenzo_ai_core.main:app --reload
@@ -32,27 +33,38 @@ uvicorn kenzo_ai_core.main:app --reload
 
 A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa: `/docs`.
 
+## Endpoints iniciais
+
+- `GET /health` — saúde do serviço.
+- `POST /api/v1/inventory` — registra uma capacidade; IDs duplicados retornam conflito, sem sobrescrever o registro.
+- `GET /api/v1/inventory` — lista o inventário persistido.
+- `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
+
+O banco local é criado em `data/kenzo_ai_core.db` na primeira gravação. Esse arquivo de dados não deve ser enviado ao Git.
+
 ## Testes
 
 ```bash
 pytest
 ```
 
+Os testes foram adicionados ao repositório, mas ainda precisam ser executados em ambiente Python antes de considerar esta etapa validada.
+
 ## Estrutura
 
 ```text
-src/kenzo_ai_core/   aplicação principal
-tests/               testes automatizados
-docs/                arquitetura e decisões técnicas
+src/kenzo_ai_core/       aplicação e contratos
+tests/                   testes automatizados
+docs/                    arquitetura, memória e multiagentes
 ```
 
 ## Princípios
 
-1. Modularidade: cada capacidade deve ter fronteiras claras.
-2. Segurança: segredos ficam em variáveis de ambiente, nunca no Git.
-3. Permissões: ferramentas externas exigem autorização explícita.
-4. Rastreabilidade: ações relevantes devem gerar registros.
-5. Testabilidade: componentes críticos devem ter testes.
-6. Evolução incremental: cada etapa precisa funcionar antes da próxima.
+1. **Preservar → Aprimorar → Validar.**
+2. Inventariar antes de modificar.
+3. Não remover ou enfraquecer capacidades sem autorização explícita.
+4. Exigir testes de regressão, evidências e rollback para mudanças relevantes.
+5. Segredos ficam em variáveis de ambiente ou cofres apropriados, nunca no Git.
+6. Ferramentas externas operam com permissões explícitas e mínimas.
 
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para o plano técnico inicial.
+Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md) e [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md).
