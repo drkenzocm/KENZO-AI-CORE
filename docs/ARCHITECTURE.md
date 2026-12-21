@@ -112,4 +112,8 @@ Controle de versão, revisão, histórico de alterações e distribuição do c�
 
 ## 10. Estado atual
 
-A versão 0.1.0 contém a fundação executável, configuração, endpoint de saúde e documentação arquitetural. O Castelo de Memória e a arquitetura multiagente estão especificados, mas ainda não implementados como serviços operacionais. Auditor automático, integração com LLM, memória persistente, RAG e conexão operacional com MUSE também permanecem como entregas futuras.
+A fundação da API, configuração e endpoint de saúde está criada. Também estão implementados os primeiros componentes operacionais: contratos tipados do inventário, persistência local SQLite, API de cadastro/consulta, Guardião de Funcionalidades e Auditor coordenados por um orquestrador determinístico. A auditoria verifica lacunas de documentação e linha de base; não altera a automação. Inventário vazio gera alerta explícito.
+
+Os testes automatizados foram escritos, mas precisam ser executados em ambiente Python antes de considerar a etapa validada. O inventário real da automação ainda não foi carregado; portanto, o sistema ainda não auditou o MUSE nem qualquer fluxo real do usuário.
+
+O Castelo de Memória completo continua especificado, mas sua memória de longo prazo, indexação semântica e RAG ainda não estão implementados. Os demais agentes, integração com LLM, execução controlada de mudanças, rollback automatizado, monitoramento contínuo e conexão operacional com MUSE permanecem como entregas futuras.
