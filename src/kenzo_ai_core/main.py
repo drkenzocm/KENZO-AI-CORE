@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import JSONResponse, Response
 
 from kenzo_ai_core import __version__
 from kenzo_ai_core.automation_map import (
@@ -15,6 +15,8 @@ from kenzo_ai_core.automation_map import (
 )
 from kenzo_ai_core.config import settings
 from kenzo_ai_core.contracts import (
+    AssistantRequest,
+    AssistantResponse,
     AuditReport,
     AutomationComponent,
     AutomationComponentInput,
@@ -22,6 +24,7 @@ from kenzo_ai_core.contracts import (
     MemoryRecord,
     MemoryRecordInput,
 )
+from kenzo_ai_core.llm import LLMNotConfigured, LLMProviderError, generate_completion
 from kenzo_ai_core.mcp_server import bearer_authorized, handle_rpc, local_call_tool
 from kenzo_ai_core.memory import list_memories, save_memory
 from kenzo_ai_core.orchestrator import Orchestrator
@@ -56,65 +59,42 @@ def require_api_auth(request: Request) -> None:
     # Local development without a token stays open, as before.
 
 
-STATIC_DIR = Path(__file__).parent / "static"
-
-
-@app.get("/", tags=["system"], include_in_schema=False)
-def root(request: Request) -> Response:
-    """Browsers get the PWA; API clients keep the JSON identity."""
-    if "text/html" in request.headers.get("accept", ""):
-        return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
-    return JSONResponse(
-        {
-            "name": settings.app_name,
-            "version": __version__,
-            "environment": settings.environment,
-            "status": "running",
-            "app": "/app",
-        }
-    )
-
-
-@app.get("/app", tags=["app"], include_in_schema=False)
-def pwa_index() -> FileResponse:
-    """Serve the installable PWA shell (computer and smartphone)."""
-    return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
-
-
-@app.get("/manifest.webmanifest", tags=["app"], include_in_schema=False)
-def pwa_manifest() -> FileResponse:
-    return FileResponse(
-        STATIC_DIR / "manifest.webmanifest", media_type="application/manifest+json"
-    )
-
-
-@app.get("/sw.js", tags=["app"], include_in_schema=False)
-def pwa_service_worker() -> FileResponse:
-    """Service worker at root scope; it never caches API/MCP responses."""
-    return FileResponse(
-        STATIC_DIR / "sw.js",
-        media_type="application/javascript",
-        headers={"Service-Worker-Allowed": "/"},
-    )
-
-
-@app.get("/app/{asset}", tags=["app"], include_in_schema=False)
-def pwa_asset(asset: str) -> FileResponse:
-    """Serve only the known PWA assets (no path traversal, no directory listing)."""
-    allowed = {
-        "app.css": "text/css",
-        "app.js": "application/javascript",
-        "icon.svg": "image/svg+xml",
+@app.get("/", tags=["system"])
+def root() -> dict[str, str]:
+    """Return basic service identity."""
+    return {
+        "name": settings.app_name,
+        "version": __version__,
+        "environment": settings.environment,
+        "status": "running",
     }
-    if asset not in allowed:
-        raise HTTPException(status_code=404, detail="asset not found")
-    return FileResponse(STATIC_DIR / asset, media_type=allowed[asset])
 
 
 @app.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     """Liveness check for deployment and monitoring."""
     return {"status": "healthy"}
+
+
+@app.post(
+    "/api/v1/assistant/consult",
+    response_model=AssistantResponse,
+    tags=["assistant"],
+    dependencies=[Depends(require_api_auth)],
+)
+def consult_assistant(request: AssistantRequest) -> AssistantResponse:
+    """Consult the configured model; this endpoint cannot modify the automation."""
+    try:
+        answer, model = generate_completion(request.prompt, request.context)
+    except LLMNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LLMProviderError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return AssistantResponse(
+        provider=settings.llm_provider,
+        model=model,
+        answer=answer,
+    )
 
 
 @app.post(
