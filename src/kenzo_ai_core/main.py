@@ -7,9 +7,10 @@ from fastapi import FastAPI, HTTPException
 
 from kenzo_ai_core import __version__
 from kenzo_ai_core.config import settings
-from kenzo_ai_core.contracts import AuditReport, InventoryItem
+from kenzo_ai_core.contracts import AuditReport, InventoryItem, MemoryRecord, MemoryRecordInput
 from kenzo_ai_core.orchestrator import Orchestrator
 from kenzo_ai_core.storage import list_inventory, save_inventory_item
+from kenzo_ai_core.memory import list_memories, save_memory
 
 app = FastAPI(
     title=settings.app_name,
@@ -61,3 +62,15 @@ def get_inventory() -> list[InventoryItem]:
 def run_audit() -> AuditReport:
     """Run the Guardian and Auditor against the saved inventory; performs no edits."""
     return Orchestrator().run_inventory_audit(list_inventory(DB_PATH))
+
+
+@app.post("/api/v1/memories", response_model=MemoryRecord, status_code=201, tags=["memory"])
+def create_memory(record: MemoryRecordInput) -> MemoryRecord:
+    """Append a versioned record to the Memory Palace."""
+    return save_memory(record, DB_PATH)
+
+
+@app.get("/api/v1/memories", response_model=list[MemoryRecord], tags=["memory"])
+def get_memories(memory_id: str | None = None) -> list[MemoryRecord]:
+    """List memory history; optionally filter by stable memory ID."""
+    return list_memories(DB_PATH, memory_id)
