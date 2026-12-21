@@ -8,9 +8,9 @@ from fastapi import FastAPI, HTTPException
 from kenzo_ai_core import __version__
 from kenzo_ai_core.config import settings
 from kenzo_ai_core.contracts import AuditReport, InventoryItem, MemoryRecord, MemoryRecordInput
+from kenzo_ai_core.memory import list_memories, save_memory
 from kenzo_ai_core.orchestrator import Orchestrator
 from kenzo_ai_core.storage import list_inventory, save_inventory_item
-from kenzo_ai_core.memory import list_memories, save_memory
 
 app = FastAPI(
     title=settings.app_name,
