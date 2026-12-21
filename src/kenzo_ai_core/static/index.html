@@ -17,6 +17,7 @@
 <div class="layout">
 <nav class="sidenav" aria-label="Navegação principal">
   <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="assistente">Assistente IA</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo · Fila 430</button>
   <button data-screen="mapa">Mapa da automação</button>
@@ -37,6 +38,18 @@
     </div>
     <h2>Ferramentas MCP (somente leitura)</h2>
     <ul id="toolsList" class="list"><li>Carregando via MCP…</li></ul>
+  </section>
+
+  <section id="screen-assistente" class="screen">
+    <h1>Assistente IA</h1>
+    <p class="lead">Converse com o KENZO AI CORE sobre a automação, auditorias e melhorias. Nesta etapa, a IA responde em modo de consulta: não altera o MUSE nem executa ações externas.</p>
+    <p class="note">Não inclua nomes, dados clínicos ou informações identificáveis de pacientes. O histórico desta conversa fica apenas nesta sessão do aplicativo.</p>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-message assistant">Olá. Sou o assistente do KENZO AI CORE. Posso analisar informações fornecidas e ajudar a planejar melhorias. A conexão com o modelo depende da configuração do servidor.</div></div>
+    <form id="assistantForm" class="assistant-form">
+      <label for="assistantPrompt">Sua mensagem</label>
+      <textarea id="assistantPrompt" rows="3" maxlength="6000" placeholder="Escreva sua solicitação..." required></textarea>
+      <div class="row"><button id="sendAssistant" class="primary" type="submit">Enviar para a IA</button><span id="assistantStatus" class="note" role="status">Consulta somente leitura</span></div>
+    </form>
   </section>
 
   <section id="screen-conselho" class="screen">
