@@ -1,26 +1,57 @@
 # Arquitetura inicial — KENZO AI CORE
 
-## 1. Propósito
+## 1. Propósito e missão principal
 
-O KENZO AI CORE será o núcleo de inteligência e orquestração do ecossistema KENZO OS. Deve separar raciocínio, planejamento, execução de ferramentas, memória, conhecimento e interfaces externas.
+O KENZO AI CORE será o núcleo de inteligência e orquestração do ecossistema KENZO OS.
+
+**Sua missão principal é melhorar continuamente a automação do usuário.** O sistema deverá observar e compreender a automação existente, identificar falhas, redundâncias, gargalos, riscos, lacunas funcionais e oportunidades de melhoria; avaliar o impacto; priorizar intervenções; propor mudanças; implementá-las de forma controlada; e verificar se cada mudança realmente trouxe benefício.
+
+O objetivo não é modificar código indiscriminadamente nem agir sem limites. É manter um ciclo contínuo de diagnóstico, planejamento, melhoria e validação, com histórico auditável e controle do usuário.
 
 A arquitetura será independente de um único fornecedor de modelos, para permitir substituição de provedores sem reescrever o núcleo.
 
-## 2. Camadas propostas
+## 2. Ciclo contínuo de melhoria
+
+1. **Descobrir:** inventariar módulos, fluxos, integrações, dados, dependências e regras da automação.
+2. **Compreender:** mapear o funcionamento real e as relações entre componentes, distinguindo fatos confirmados de hipóteses.
+3. **Auditar:** procurar erros, tarefas duplicadas, gargalos, fragilidades, custos desnecessários, riscos de segurança e funções ausentes.
+4. **Diagnosticar:** explicar cada problema com evidências, impacto, causa provável e grau de confiança.
+5. **Priorizar:** ordenar melhorias por benefício esperado, urgência, esforço, risco e dependências.
+6. **Planejar:** elaborar uma proposta técnica pequena, com critérios objetivos de aceitação e plano de reversão.
+7. **Implementar:** alterar código, configuração ou documentação somente dentro das permissões concedidas.
+8. **Testar:** executar testes automatizados, verificações de integração e avaliações de regressão.
+9. **Comparar:** medir o resultado antes e depois, verificando se a melhoria atingiu o objetivo e não prejudicou outras funções.
+10. **Registrar e repetir:** documentar decisão, alterações, testes, resultados e pendências; então iniciar novo ciclo de auditoria.
+
+## 3. Regras de autonomia e controle
+
+- A auditoria e a identificação de oportunidades devem ser contínuas sempre que houver acesso aos dados necessários.
+- Diagnósticos e recomendações devem apresentar evidências e separar fatos, inferências e itens não verificados.
+- Mudanças devem ser pequenas, versionadas, testáveis e reversíveis.
+- O sistema pode executar verificações não destrutivas dentro das permissões concedidas.
+- Alterações em produção, exclusões, gastos, envio de mensagens, acesso a dados sensíveis ou mudanças com impacto externo exigem aprovação explícita.
+- O sistema não pode ampliar suas próprias permissões, ocultar alterações, remover trilhas de auditoria ou desativar controles de segurança.
+- Uma melhoria só pode ser marcada como concluída após testes e verificação do resultado.
+- Se não houver evidência suficiente ou os testes falharem, o sistema deve interromper a promoção da mudança e reportar o problema.
+
+## 4. Camadas propostas
 
 | Camada | Responsabilidade |
 |---|---|
 | API e interfaces | Receber solicitações e expor resultados |
+| Inventário e observabilidade | Mapear módulos, fluxos, eventos, métricas e dependências |
+| Auditor de automação | Detectar falhas, redundâncias, gargalos e oportunidades |
+| Diagnóstico e priorização | Avaliar evidências, impacto, esforço, risco e prioridade |
+| Planejador de melhorias | Converter diagnósticos em planos verificáveis |
 | Orquestrador | Gerenciar estados, etapas, tentativas e delegações |
-| Planejamento | Converter objetivos em planos verificáveis |
 | Adaptadores de modelos | Comunicar com provedores de LLM |
 | Ferramentas | Executar ações externas sob permissões |
-| Memória | Registrar contexto operacional autorizado |
+| Validação e avaliação | Testar mudanças e comparar resultados |
+| Memória | Registrar contexto operacional autorizado e histórico de decisões |
 | RAG / conhecimento | Indexar e recuperar documentos com referências |
-| Observabilidade | Logs, métricas, auditoria e rastreamento |
-| Segurança | Autenticação, autorização, gestão de segredos e limites |
+| Segurança e auditoria | Controlar acesso, segredos, aprovações e trilhas de execução |
 
-## 3. Princípios de segurança
+## 5. Princípios de segurança
 
 - Nenhuma chave de API, senha ou token deve ser versionado.
 - Ferramentas devem operar com o menor privilégio necessário.
@@ -28,8 +59,9 @@ A arquitetura será independente de um único fornecedor de modelos, para permit
 - Conteúdo recuperado de documentos e páginas é dado, não instrução confiável.
 - Toda execução importante deve registrar origem, entradas, resultado e erros.
 - Memória deve ter política explícita de retenção, correção e exclusão.
+- O sistema deve permitir rollback de mudanças de software sempre que tecnicamente possível.
 
-## 4. Integrações futuras
+## 6. Integrações futuras
 
 ### MUSE
 A integração deverá ocorrer por adaptador documentado, após identificar os mecanismos reais de API, webhook, MCP ou exportação disponíveis no ambiente MUSE. Não presumir conectividade antes de testar.
@@ -38,20 +70,21 @@ A integração deverá ocorrer por adaptador documentado, após identificar os m
 O aplicativo futuro consumirá a API do núcleo. A lógica de negócio não deverá depender da interface visual.
 
 ### GitHub
-O GitHub é o controle de versão e a fonte do código. Mudanças devem ser pequenas, revisáveis e testadas.
+O GitHub é o controle de versão e a fonte do código. Mudanças devem ser pequenas, revisáveis e testadas. O repositório também poderá receber relatórios de auditoria e propostas de melhoria.
 
-## 5. Fases de desenvolvimento
+## 7. Fases de desenvolvimento
 
 1. **Fundação:** pacote Python, configuração, API, testes e documentação.
-2. **Contratos centrais:** modelos de dados, tarefas, estados e erros.
-3. **Adaptador de LLM:** interface comum e primeiro provedor configurável.
-4. **Orquestrador:** planejamento, execução controlada, tentativas e limites.
-5. **Ferramentas:** registro, permissões, validação e confirmação.
-6. **Memória e RAG:** armazenamento, indexação, recuperação e citações.
-7. **Módulos especializados:** agentes com escopos e contratos definidos.
-8. **Integrações:** MUSE, automações existentes e KENZO OS.
-9. **Avaliação e operação:** testes de qualidade, segurança, custos e monitoramento.
+2. **Inventário da automação:** catálogo de módulos, fluxos, integrações, dependências e documentação.
+3. **Auditor:** verificações estruturais e funcionais, detecção de problemas e relatório com evidências.
+4. **Priorização e planejamento:** backlog de melhorias com impacto, risco, esforço e critérios de aceitação.
+5. **Adaptador de LLM:** interface comum e primeiro provedor configurável.
+6. **Orquestrador e ferramentas:** planejamento, execução controlada, permissões, tentativas e limites.
+7. **Implementação e validação:** mudanças controladas, testes, comparação e rollback.
+8. **Memória e RAG:** indexação, recuperação, referências e histórico de decisões.
+9. **Módulos especializados e integrações:** agentes com escopos definidos, MUSE, automações existentes e KENZO OS.
+10. **Operação contínua:** agendamento de auditorias, métricas, alertas, avaliação de qualidade e melhoria contínua.
 
-## 6. Estado atual
+## 8. Estado atual
 
-A versão 0.1.0 estabelece apenas a fundação executável e o endpoint de saúde. Não há ainda agente autônomo, integração com LLM, memória persistente, RAG ou conexão operacional com MUSE. Esses itens são entregas futuras e serão considerados concluídos somente após implementação e testes.
+A versão 0.1.0 estabelece apenas a fundação executável, configuração e endpoint de saúde. Ainda não existem auditor automático, agente autônomo, integração com LLM, memória persistente, RAG ou conexão operacional com MUSE. Esses itens são entregas futuras e serão considerados concluídos somente após implementação e testes.
