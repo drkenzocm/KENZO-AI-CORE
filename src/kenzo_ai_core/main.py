@@ -24,8 +24,8 @@ from kenzo_ai_core.contracts import (
     MemoryRecord,
     MemoryRecordInput,
 )
-from kenzo_ai_core.mcp_server import bearer_authorized, handle_rpc, local_call_tool
 from kenzo_ai_core.llm import LLMNotConfigured, LLMProviderError, generate_completion
+from kenzo_ai_core.mcp_server import bearer_authorized, handle_rpc, local_call_tool
 from kenzo_ai_core.memory import list_memories, save_memory
 from kenzo_ai_core.orchestrator import Orchestrator
 from kenzo_ai_core.storage import list_inventory, save_inventory_item
