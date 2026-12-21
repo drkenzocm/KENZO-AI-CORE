@@ -8,6 +8,13 @@ class AuditorAgent:
 
     def audit(self, items: list[InventoryItem]) -> list[AuditFinding]:
         findings: list[AuditFinding] = []
+        if not items:
+            findings.append(AuditFinding(
+                code="INVENTORY_EMPTY", severity="warning", item_id="__inventory__",
+                message="No automation capabilities have been registered yet; the automation itself has not been audited.",
+                recommendation="Populate the inventory from an authoritative MUSE export or verified module documentation before making improvement decisions.",
+            ))
+            return findings
         for item in items:
             if not item.description.strip():
                 findings.append(AuditFinding(
