@@ -1,6 +1,6 @@
 # KENZO AI CORE
 
-Núcleo de inteligência artificial do ecossistema KENZO OS.
+Núcleo de inteligência artificial dedicado à CLÍNICA MARKETING MESTRE UNIVERSAL, atualmente estruturada no MUSE e planejada para evoluir junto ao KENZO OS. A automação é o sistema principal; o KENZO AI CORE é a camada que a compreende, audita, coordena e aprimora.
 
 O projeto está sendo desenvolvido incrementalmente, com preservação funcional como requisito central. A primeira etapa operacional inclui API, inventário persistente e uma auditoria determinística inicial com dois agentes: Guardião de Funcionalidades e Auditor.
 
@@ -12,7 +12,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Orquestrador inicial que coordena Guardião e Auditor.
 - Auditoria de lacunas de documentação e verificação da linha de base.
 - Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
-- Integração MUSE e conexão com LLM ainda não implementadas.
+- Integração operacional com MUSE e conexão com LLM ainda não implementadas; o Core não tem acesso comprovado ao ambiente ativo da automação.
 
 **Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
 
