@@ -11,6 +11,16 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     host: str = "127.0.0.1"
     port: int = 8000
+    # Persistent store; point this at a mounted volume in deploy.
+    db_path: str = "data/kenzo_ai_core.db"
+    # Bearer tokens come from the deploy provider's secret store, never Git/chat.
+    # api_bearer_token protects /api/v1/*; mcp_bearer_token protects POST /mcp
+    # (falls back to the API token when unset). In production, endpoints stay
+    # closed (503) until a token is configured.
+    api_bearer_token: str = ""
+    mcp_bearer_token: str = ""
+    # Development only: allow unauthenticated MCP calls from localhost.
+    mcp_allow_anonymous_local: bool = False
 
     model_config = SettingsConfigDict(
         env_prefix="KENZO_",

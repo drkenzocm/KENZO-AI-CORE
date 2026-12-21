@@ -6,7 +6,6 @@ from pathlib import Path
 
 from kenzo_ai_core.contracts import InventoryItem
 
-
 DEFAULT_DB = Path("data/kenzo_ai_core.db")
 
 
