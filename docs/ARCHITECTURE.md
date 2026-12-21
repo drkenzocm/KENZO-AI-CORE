@@ -112,8 +112,10 @@ Controle de versão, revisão, histórico de alterações e distribuição do c�
 
 ## 10. Estado atual
 
-A fundação da API, configuração e endpoint de saúde está criada. Também estão implementados os primeiros componentes operacionais: contratos tipados do inventário, persistência local SQLite, API de cadastro/consulta, Guardião de Funcionalidades e Auditor coordenados por um orquestrador determinístico. A auditoria verifica lacunas de documentação e linha de base; não altera a automação. Inventário vazio gera alerta explícito.
+A fundação da API, configuração e endpoint de saúde está criada. Também estão implementados os primeiros componentes operacionais: contratos tipados do inventário, persistência SQLite, API de cadastro/consulta, Guardião de Funcionalidades e Auditor coordenados por um orquestrador determinístico. A auditoria verifica lacunas de documentação e linha de base; não altera a automação. Inventário vazio gera alerta explícito.
 
-Os testes automatizados foram escritos, mas precisam ser executados em ambiente Python antes de considerar a etapa validada. O inventário real da automação ainda não foi carregado; portanto, o sistema ainda não auditou o MUSE nem qualquer fluxo real do usuário.
+O Castelo de Memória iniciou sua implementação com registros persistentes versionados, proveniência, estado de verificação, domínio, sensibilidade, relações e escopo de acesso registrados como metadados. As APIs permitem gravar novas versões e consultar o histórico. Busca semântica, permissões efetivamente aplicadas por agente, criptografia específica de campos e RAG ainda não estão implementados.
 
-O Castelo de Memória completo continua especificado, mas sua memória de longo prazo, indexação semântica e RAG ainda não estão implementados. Os demais agentes, integração com LLM, execução controlada de mudanças, rollback automatizado, monitoramento contínuo e conexão operacional com MUSE permanecem como entregas futuras.
+Os testes automatizados foram escritos e há um workflow de CI para executá-los em pushes e pull requests; o resultado do workflow ainda precisa ser conferido no GitHub. O inventário real da automação ainda não foi carregado; portanto, o sistema ainda não auditou o MUSE nem qualquer fluxo real do usuário.
+
+Os demais agentes, integração com LLM, execução controlada de mudanças, rollback automatizado, monitoramento contínuo e conexão operacional com MUSE permanecem como entregas futuras.
