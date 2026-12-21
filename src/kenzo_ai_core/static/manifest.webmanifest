@@ -1,0 +1,14 @@
+{
+  "name": "KENZO AI CORE — Central de Marketing",
+  "short_name": "KENZO AI",
+  "description": "Aplicativo do KENZO AI CORE e da Central de Marketing do Dr. Kenzo (leitura e auditoria).",
+  "lang": "pt-BR",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D3D32",
+  "theme_color": "#0D3D32",
+  "icons": [
+    {"src": "/app/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

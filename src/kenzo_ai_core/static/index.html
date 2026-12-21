@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3D32">
+<title>KENZO AI CORE — Central de Marketing</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">K</span><div><strong>KENZO AI CORE</strong><small>Central de Marketing do Dr. Kenzo</small></div></div>
+  <div class="top-actions"><span id="conn" class="pill">verificando…</span><button id="installBtn" hidden>Instalar app</button></div>
+</header>
+<div class="layout">
+<nav class="sidenav" aria-label="Navegação principal">
+  <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="conselho">Conselho</button>
+  <button data-screen="conteudo">Conteúdo · Fila 430</button>
+  <button data-screen="mapa">Mapa da automação</button>
+  <button data-screen="inventario">Inventário</button>
+  <button data-screen="memorias">Memórias</button>
+  <button data-screen="auditoria">Auditoria</button>
+  <button data-screen="config">Configuração</button>
+</nav>
+<main>
+  <section id="screen-hoje" class="screen active">
+    <h1>Hoje</h1>
+    <p class="lead">Aplicativo único para computador e smartphone: KENZO AI CORE + Central de Marketing, em leitura e auditoria. Nada é publicado, enviado ou gasto sem aprovação do Dr. Kenzo.</p>
+    <div class="cards">
+      <article><h2>Serviço</h2><p id="healthCard">Consultando /health…</p></article>
+      <article><h2>Conselho</h2><p>31 cadeiras · 8 subconselhos · C-Level dentro do Conselho · veto Compliance/Clínico · Consolidador entrega uma resposta.</p></article>
+      <article><h2>Fila 430</h2><p>Odontologia Geral 135 · Ortodontia 92 · HOF 203. Sem dias consecutivos da mesma área.</p></article>
+      <article><h2>Segurança</h2><p>Sem dado de paciente no app. Token só na sessão do navegador, nunca no código.</p></article>
+    </div>
+    <h2>Ferramentas MCP (somente leitura)</h2>
+    <ul id="toolsList" class="list"><li>Carregando via MCP…</li></ul>
+  </section>
+
+  <section id="screen-conselho" class="screen">
+    <h1>Conselho</h1>
+    <p class="lead">Quem delibera é o Conselho; quem decide é o Dr. Kenzo.</p>
+    <div id="chairs" class="chips"></div>
+    <h2>Subconselhos</h2><div id="subs" class="chips"></div>
+    <h2>Equipe criativa</h2>
+    <p>Culture Radar → Brand Guardian → Creative Sparring → AI Production Director → Case Study Builder, dentro do Conselho.</p>
+  </section>
+
+  <section id="screen-conteudo" class="screen">
+    <h1>Conteúdo · Fila 430</h1>
+    <div class="cards">
+      <article><h2>Regra de retenção</h2><p>Gancho forte, payoff guardado para o final, pergunta no meio, CTA final. Stories é teaser sem resposta.</p></article>
+      <article><h2>Formatos</h2><p>Pod Drops (Reels), carrossel Feed 4:5, Stories 9:16 — texto só na zona segura.</p></article>
+      <article><h2>Limite honesto</h2><p>“A resposta varia de pessoa para pessoa; a avaliação define se faz sentido no seu caso.”</p></article>
+      <article><h2>Escopo</h2><p>Ortodontia, odontologia geral e HOF. Rinomodelação fora.</p></article>
+    </div>
+    <p class="note">Catálogo local do aplicativo. Temas e métricas ao vivo entram pelo Mapa/Inventário via MCP quando cadastrados — sem número inventado.</p>
+  </section>
+
+  <section id="screen-mapa" class="screen">
+    <h1>Mapa da automação</h1>
+    <p class="lead">Componentes cadastrados no KENZO AI CORE, com estado de evidência.</p>
+    <button class="primary" data-mcp="kenzo_list_automation_map" data-target="mapaOut">Atualizar via MCP</button>
+    <div id="mapaOut" class="output">Toque em atualizar.</div>
+  </section>
+
+  <section id="screen-inventario" class="screen">
+    <h1>Inventário</h1>
+    <button class="primary" data-mcp="kenzo_list_inventory" data-target="invOut">Atualizar via MCP</button>
+    <div id="invOut" class="output">Toque em atualizar.</div>
+  </section>
+
+  <section id="screen-memorias" class="screen">
+    <h1>Memórias</h1>
+    <button class="primary" data-mcp="kenzo_list_memories" data-target="memOut">Atualizar via MCP</button>
+    <div id="memOut" class="output">Toque em atualizar.</div>
+  </section>
+
+  <section id="screen-auditoria" class="screen">
+    <h1>Auditoria</h1>
+    <p class="lead">Auditoria determinística sobre o inventário cadastrado. Não altera a automação.</p>
+    <button class="primary" data-mcp="kenzo_run_audit" data-target="auditOut">Rodar auditoria (leitura)</button>
+    <div id="auditOut" class="output">Nenhuma auditoria rodada nesta sessão.</div>
+  </section>
+
+  <section id="screen-config" class="screen">
+    <h1>Configuração</h1>
+    <label>Token MCP/API (opcional em desenvolvimento local)
+      <input id="tokenInput" type="password" autocomplete="off" placeholder="Cole o token gerado fora do chat">
+    </label>
+    <div class="row"><button class="primary" id="saveToken">Guardar nesta sessão</button><button id="clearToken">Apagar token</button></div>
+    <p class="note">O token fica só em sessionStorage deste navegador e some ao fechar a aba/app. Nunca envie token por chat nem grave no Git.</p>
+    <h2>Instalar</h2>
+    <p>Computador: ícone de instalação na barra do navegador. Smartphone: “Adicionar à tela inicial”. Depois do deploy HTTPS, o mesmo endereço vira o app nos dois.</p>
+  </section>
+</main>
+</div>
+<nav class="tabbar" aria-label="Navegação rápida">
+  <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="conselho">Conselho</button>
+  <button data-screen="conteudo">Conteúdo</button>
+  <button data-screen="mapa">Mapa</button>
+  <button data-screen="auditoria">Auditoria</button>
+</nav>
+<script src="/app/app.js" defer></script>
+</body>
+</html>

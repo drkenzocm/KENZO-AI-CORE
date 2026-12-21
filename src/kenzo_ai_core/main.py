@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 
 from kenzo_ai_core import __version__
 from kenzo_ai_core.automation_map import (
@@ -56,15 +56,59 @@ def require_api_auth(request: Request) -> None:
     # Local development without a token stays open, as before.
 
 
-@app.get("/", tags=["system"])
-def root() -> dict[str, str]:
-    """Return basic service identity."""
-    return {
-        "name": settings.app_name,
-        "version": __version__,
-        "environment": settings.environment,
-        "status": "running",
+STATIC_DIR = Path(__file__).parent / "static"
+
+
+@app.get("/", tags=["system"], include_in_schema=False)
+def root(request: Request) -> Response:
+    """Browsers get the PWA; API clients keep the JSON identity."""
+    if "text/html" in request.headers.get("accept", ""):
+        return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
+    return JSONResponse(
+        {
+            "name": settings.app_name,
+            "version": __version__,
+            "environment": settings.environment,
+            "status": "running",
+            "app": "/app",
+        }
+    )
+
+
+@app.get("/app", tags=["app"], include_in_schema=False)
+def pwa_index() -> FileResponse:
+    """Serve the installable PWA shell (computer and smartphone)."""
+    return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
+
+
+@app.get("/manifest.webmanifest", tags=["app"], include_in_schema=False)
+def pwa_manifest() -> FileResponse:
+    return FileResponse(
+        STATIC_DIR / "manifest.webmanifest", media_type="application/manifest+json"
+    )
+
+
+@app.get("/sw.js", tags=["app"], include_in_schema=False)
+def pwa_service_worker() -> FileResponse:
+    """Service worker at root scope; it never caches API/MCP responses."""
+    return FileResponse(
+        STATIC_DIR / "sw.js",
+        media_type="application/javascript",
+        headers={"Service-Worker-Allowed": "/"},
+    )
+
+
+@app.get("/app/{asset}", tags=["app"], include_in_schema=False)
+def pwa_asset(asset: str) -> FileResponse:
+    """Serve only the known PWA assets (no path traversal, no directory listing)."""
+    allowed = {
+        "app.css": "text/css",
+        "app.js": "application/javascript",
+        "icon.svg": "image/svg+xml",
     }
+    if asset not in allowed:
+        raise HTTPException(status_code=404, detail="asset not found")
+    return FileResponse(STATIC_DIR / asset, media_type=allowed[asset])
 
 
 @app.get("/health", tags=["system"])
