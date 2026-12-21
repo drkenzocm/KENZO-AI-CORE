@@ -9,6 +9,7 @@ from kenzo_ai_core.contracts import MemoryRecord, MemoryRecordInput
 
 def save_memory(record: MemoryRecordInput, db_path: Path) -> MemoryRecord:
     """Append a new version; prior versions remain available for audit."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(db_path)) as connection:
         connection.execute(
             "CREATE TABLE IF NOT EXISTS memories "
