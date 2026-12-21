@@ -8,8 +8,20 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
 from kenzo_ai_core import __version__
+from kenzo_ai_core.automation_map import (
+    list_component_history,
+    list_current_components,
+    save_component,
+)
 from kenzo_ai_core.config import settings
-from kenzo_ai_core.contracts import AuditReport, InventoryItem, MemoryRecord, MemoryRecordInput
+from kenzo_ai_core.contracts import (
+    AuditReport,
+    AutomationComponent,
+    AutomationComponentInput,
+    InventoryItem,
+    MemoryRecord,
+    MemoryRecordInput,
+)
 from kenzo_ai_core.mcp_server import bearer_authorized, handle_rpc, local_call_tool
 from kenzo_ai_core.memory import list_memories, save_memory
 from kenzo_ai_core.orchestrator import Orchestrator
@@ -89,6 +101,35 @@ def create_inventory_item(item: InventoryItem) -> InventoryItem:
 def get_inventory() -> list[InventoryItem]:
     """Return the persisted functional inventory."""
     return list_inventory(DB_PATH)
+
+
+@app.post(
+    "/api/v1/automation/components",
+    response_model=AutomationComponent,
+    status_code=201,
+    tags=["automation-map"],
+    dependencies=[Depends(require_api_auth)],
+)
+def create_automation_component(
+    component: AutomationComponentInput,
+) -> AutomationComponent:
+    """Append a versioned component record with its evidence status."""
+    return save_component(component, DB_PATH)
+
+
+@app.get(
+    "/api/v1/automation/components",
+    response_model=list[AutomationComponent],
+    tags=["automation-map"],
+    dependencies=[Depends(require_api_auth)],
+)
+def get_automation_components(
+    component_id: str | None = None,
+) -> list[AutomationComponent]:
+    """List current components, or full version history for one component."""
+    if component_id:
+        return list_component_history(component_id, DB_PATH)
+    return list_current_components(DB_PATH)
 
 
 @app.post(
