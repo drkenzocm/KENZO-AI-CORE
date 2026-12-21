@@ -12,6 +12,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Orquestrador inicial que coordena Guardião e Auditor.
 - Auditoria de lacunas de documentação e verificação da linha de base.
 - Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
+- Camada MCP Streamable HTTP integrada (`POST /mcp`), somente leitura/auditoria, com autenticação Bearer; deploy ainda não realizado (preparação em [docs/DEPLOY.md](docs/DEPLOY.md)).
 - Integração operacional com MUSE e conexão com LLM ainda não implementadas; o Core não tem acesso comprovado ao ambiente ativo da automação.
 
 **Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
@@ -41,6 +42,9 @@ A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa:
 - `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
 - `POST /api/v1/memories` — grava uma memória com proveniência; repetir o mesmo ID cria nova versão sem apagar o histórico.
 - `GET /api/v1/memories` — lista o histórico; aceita `?memory_id=...` para filtrar.
+- `POST /mcp` — MCP Streamable HTTP somente leitura/auditoria (`kenzo_health`, `kenzo_list_inventory`, `kenzo_list_memories`, `kenzo_run_audit`). Ver [docs/MCP.md](docs/MCP.md).
+
+`/api/v1/*` e `/mcp` exigem Bearer token quando configurado (`KENZO_API_BEARER_TOKEN` / `KENZO_MCP_BEARER_TOKEN`); em produção sem token, respondem `503`. `GET /health` é público.
 
 O banco local é criado em `data/kenzo_ai_core.db` na primeira gravação. Esse arquivo de dados não deve ser enviado ao Git.
 
@@ -50,7 +54,7 @@ O banco local é criado em `data/kenzo_ai_core.db` na primeira gravação. Esse 
 pytest
 ```
 
-Os testes foram adicionados ao repositório, mas ainda precisam ser executados em ambiente Python antes de considerar esta etapa validada.
+A CI (`.github/workflows/tests.yml`) roda `pytest -q` e `ruff check .` em pushes na `main` e em pull requests.
 
 ## Estrutura
 
@@ -69,4 +73,4 @@ docs/                    arquitetura, memória e multiagentes
 5. Segredos ficam em variáveis de ambiente ou cofres apropriados, nunca no Git.
 6. Ferramentas externas operam com permissões explícitas e mínimas.
 
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md) e [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md).
+Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md).
