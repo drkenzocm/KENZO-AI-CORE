@@ -1,7 +1,7 @@
 """Small SQLite persistence layer for the functional inventory."""
 
-import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 from kenzo_ai_core.contracts import InventoryItem
@@ -22,15 +22,16 @@ def _connect(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
 
 def save_inventory_item(item: InventoryItem, db_path: Path = DEFAULT_DB) -> None:
     """Insert a new item; never silently overwrite an existing capability."""
-    with _connect(db_path) as connection:
-        connection.execute(
-            "INSERT INTO inventory (item_id, payload) VALUES (?, ?)",
-            (item.id, item.model_dump_json()),
-        )
+    with closing(_connect(db_path)) as connection:
+        with connection:
+            connection.execute(
+                "INSERT INTO inventory (item_id, payload) VALUES (?, ?)",
+                (item.id, item.model_dump_json()),
+            )
 
 
 def list_inventory(db_path: Path = DEFAULT_DB) -> list[InventoryItem]:
-    with _connect(db_path) as connection:
+    with closing(_connect(db_path)) as connection:
         rows = connection.execute(
             "SELECT payload FROM inventory ORDER BY item_id"
         ).fetchall()
