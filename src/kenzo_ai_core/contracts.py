@@ -35,3 +35,21 @@ class AuditReport(BaseModel):
     findings: list[AuditFinding] = Field(default_factory=list)
     agents: list[str] = Field(default_factory=list)
     preservation_status: Literal["no_change_performed"] = "no_change_performed"
+
+
+class MemoryRecordInput(BaseModel):
+    """A durable, sourced memory entry; secrets must never be stored here."""
+
+    memory_id: str = Field(min_length=1, max_length=120)
+    content: str = Field(min_length=1, max_length=12000)
+    kind: str = Field(default="knowledge", max_length=80)
+    source: str = Field(min_length=1, max_length=1000)
+    status: Literal["confirmed", "inferred", "unverified", "obsolete", "contested"] = "unverified"
+    domain: str = Field(default="general", max_length=120)
+    sensitivity: Literal["public", "internal", "sensitive"] = "internal"
+    related_ids: list[str] = Field(default_factory=list)
+    access_scope: list[str] = Field(default_factory=lambda: ["orchestrator"])
+
+
+class MemoryRecord(MemoryRecordInput):
+    version: int = Field(ge=1)
