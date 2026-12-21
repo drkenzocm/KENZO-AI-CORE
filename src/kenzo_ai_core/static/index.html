@@ -18,6 +18,7 @@
 <nav class="sidenav" aria-label="Navegação principal">
   <button data-screen="hoje" class="active">Hoje</button>
   <button data-screen="assistente">Assistente IA</button>
+  <button data-screen="agentes">Multiagentes</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo · Fila 430</button>
   <button data-screen="mapa">Mapa da automação</button>
@@ -50,6 +51,43 @@
       <textarea id="assistantPrompt" rows="3" maxlength="6000" placeholder="Escreva sua solicitação..." required></textarea>
       <div class="row"><button id="sendAssistant" class="primary" type="submit">Enviar para a IA</button><span id="assistantStatus" class="note" role="status">Consulta somente leitura</span></div>
     </form>
+  </section>
+
+  <section id="screen-agentes" class="screen">
+    <h1>Multiagentes</h1>
+    <p class="lead">Os 12 perfis especializados do KENZO AI CORE. Nesta etapa, o sistema monta planos rastreáveis; ainda não executa agentes autônomos nem altera sistemas externos.</p>
+    <div id="agentProfiles" class="cards"><p>Carregando perfis de agentes…</p></div>
+    <h2>Planejar uma tarefa</h2>
+    <form id="agentPlanForm" class="assistant-form">
+      <label for="agentTaskId">Identificador da tarefa</label>
+      <input id="agentTaskId" value="audit-clinic-automation" maxlength="120" required>
+      <label for="agentTargetSystem">Sistema-alvo</label>
+      <input id="agentTargetSystem" value="CLINICA_MARKETING_MESTRE_UNIVERSAL" maxlength="160" required>
+      <label for="agentTargetComponent">Componente-alvo</label>
+      <input id="agentTargetComponent" value="whole_system" maxlength="160" required>
+      <label for="agentEnvironment">Ambiente</label>
+      <select id="agentEnvironment">
+        <option value="planned">Planejado</option>
+        <option value="muse">MUSE</option>
+        <option value="github">GitHub</option>
+        <option value="external">Externo</option>
+        <option value="unknown">Desconhecido</option>
+      </select>
+      <label for="agentOperation">Tipo de tarefa</label>
+      <select id="agentOperation">
+        <option value="audit">Auditoria</option>
+        <option value="analyze">Análise</option>
+        <option value="research">Pesquisa</option>
+        <option value="plan_improvement">Planejar melhoria</option>
+        <option value="assess_integration">Avaliar integração</option>
+      </select>
+      <label for="agentEvidence">Evidências disponíveis (uma por linha)</label>
+      <textarea id="agentEvidence" rows="3" placeholder="Ex.: exportação do MUSE, documentação, arquivo do repositório"></textarea>
+      <label for="agentCriteria">Critérios de aceitação (um por linha)</label>
+      <textarea id="agentCriteria" rows="3" placeholder="Ex.: preservar todos os fluxos existentes"></textarea>
+      <div class="row"><button id="planAgents" class="primary" type="submit">Montar plano multiagente</button><span id="agentPlanStatus" class="note" role="status">Somente planejamento</span></div>
+    </form>
+    <div id="agentPlanOutput" class="output">Nenhum plano gerado nesta sessão.</div>
   </section>
 
   <section id="screen-conselho" class="screen">
@@ -117,6 +155,7 @@
 <nav class="tabbar" aria-label="Navegação rápida">
   <button data-screen="hoje" class="active">Hoje</button>
   <button data-screen="assistente">IA</button>
+  <button data-screen="agentes">Agentes</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo</button>
   <button data-screen="mapa">Mapa</button>
