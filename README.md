@@ -11,7 +11,7 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Proteção contra sobrescrita silenciosa de um identificador de inventário.
 - Orquestrador inicial que coordena Guardião e Auditor.
 - Auditoria de lacunas de documentação e verificação da linha de base.
-- Castelo de Memória e arquitetura multiagente completos como especificações; memória de longo prazo e demais agentes ainda serão implementados.
+- Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
 - Integração MUSE e conexão com LLM ainda não implementadas.
 
 **Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
@@ -39,6 +39,8 @@ A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa:
 - `POST /api/v1/inventory` — registra uma capacidade; IDs duplicados retornam conflito, sem sobrescrever o registro.
 - `GET /api/v1/inventory` — lista o inventário persistido.
 - `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
+- `POST /api/v1/memories` — grava uma memória com proveniência; repetir o mesmo ID cria nova versão sem apagar o histórico.
+- `GET /api/v1/memories` — lista o histórico; aceita `?memory_id=...` para filtrar.
 
 O banco local é criado em `data/kenzo_ai_core.db` na primeira gravação. Esse arquivo de dados não deve ser enviado ao Git.
 
