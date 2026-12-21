@@ -21,6 +21,12 @@ class Settings(BaseSettings):
     mcp_bearer_token: str = ""
     # Development only: allow unauthenticated MCP calls from localhost.
     mcp_allow_anonymous_local: bool = False
+    # Optional OpenAI-compatible model endpoint; disabled until configured.
+    llm_provider: str = "disabled"
+    llm_base_url: str = "https://api.openai.com/v1"
+    llm_model: str = ""
+    llm_api_key: str = ""
+    llm_timeout_seconds: int = 45
 
     model_config = SettingsConfigDict(
         env_prefix="KENZO_",
