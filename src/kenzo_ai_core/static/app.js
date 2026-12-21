@@ -133,7 +133,7 @@ $("#agentPlanForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const button=$("#planAgents"),status=$("#agentPlanStatus");
   button.disabled=true;status.textContent="Montando plano…";
-  const lines=id=>$("#"+id).value.split("\\n").map(value=>value.trim()).filter(Boolean);
+  const lines=id=>$("#"+id).value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
   const payload={
     task_id:$("#agentTaskId").value.trim(),
     target_system:$("#agentTargetSystem").value.trim(),
