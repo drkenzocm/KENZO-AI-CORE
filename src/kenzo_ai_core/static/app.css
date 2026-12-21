@@ -31,3 +31,13 @@ input{width:100%;padding:12px;border:1px solid #b9c2bb;border-radius:10px;margin
 .assistant-form textarea{display:block;width:100%;resize:vertical;min-height:90px;margin-top:8px;padding:12px;font:inherit;border:1px solid #b9c2bb;border-radius:10px}
 .assistant-form button:disabled{opacity:.55;cursor:wait}
 @media(max-width:760px){.tabbar{grid-template-columns:repeat(6,1fr)}.chat-message{max-width:94%}}
+
+#agentProfiles article{min-width:0}
+#agentProfiles h3{margin-top:0;color:var(--emerald)}
+#agentProfiles small{display:block;color:var(--muted);line-height:1.45}
+#agentPlanForm label{display:block;margin-top:12px;font-weight:600}
+#agentPlanForm input,#agentPlanForm select,#agentPlanForm textarea{display:block;width:100%;margin-top:6px;padding:11px;font:inherit;border:1px solid #b9c2bb;border-radius:10px;background:#fff}
+#agentPlanOutput ol{padding-left:24px}
+#agentPlanOutput li{margin:12px 0;padding-left:4px}
+#agentPlanOutput li p{margin:6px 0}
+@media(max-width:760px){.tabbar{grid-template-columns:repeat(7,minmax(0,1fr))}.tabbar button{font-size:.7rem;padding:8px 1px}}

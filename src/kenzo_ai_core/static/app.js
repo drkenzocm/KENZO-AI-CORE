@@ -9,6 +9,7 @@ function show(name){
   $$("[data-screen]").forEach(b=>b.classList.toggle("active",b.dataset.screen===name));
   window.scrollTo({top:0});
   if(name==="assistente")$("#assistantPrompt").focus();
+  if(name==="agentes")loadAgentProfiles();
 }
 $$("[data-screen]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.screen)));
 
@@ -83,6 +84,76 @@ $("#assistantForm").addEventListener("submit",async event=>{
   }finally{
     button.disabled=false;$("#assistantPrompt").focus();
   }
+});
+
+
+let agentsLoaded=false;
+async function loadAgentProfiles(){
+  if(agentsLoaded)return;
+  const container=$("#agentProfiles");
+  container.textContent="Carregando perfis…";
+  try{
+    const headers={};if(apiToken())headers.Authorization="Bearer "+apiToken();
+    const response=await fetch("/api/v1/agents",{headers});
+    const profiles=await response.json().catch(()=>[]);
+    if(!response.ok)throw new Error(profiles.detail||"Não foi possível carregar os perfis.");
+    container.replaceChildren();
+    profiles.forEach(profile=>{
+      const card=document.createElement("article");
+      const heading=document.createElement("h3");heading.textContent=profile.name;
+      const description=document.createElement("p");description.textContent=profile.responsibility;
+      const scope=document.createElement("small");
+      scope.textContent="Permissões: "+profile.permission_scope.join(", ")+" · Escrita: desativada";
+      card.append(heading,description,scope);container.append(card);
+    });
+    agentsLoaded=true;
+  }catch(error){container.textContent=error.message;}
+}
+function renderAgentPlan(plan){
+  const output=$("#agentPlanOutput");output.replaceChildren();
+  const heading=document.createElement("h3");
+  heading.textContent="Plano "+plan.task_id+" · "+plan.status+" · "+plan.execution_mode;
+  const summary=document.createElement("p");
+  summary.textContent="Sistema: "+plan.target_system+" · Componente: "+plan.target_component+" · Ambiente: "+plan.environment;
+  const list=document.createElement("ol");
+  plan.steps.forEach(step=>{
+    const item=document.createElement("li");
+    const title=document.createElement("strong");title.textContent=step.agent_id+" — "+step.mode;
+    const purpose=document.createElement("p");purpose.textContent=step.purpose;
+    const permissions=document.createElement("small");
+    permissions.textContent="Escopo: "+step.permission_scope.join(", ")+" · Aprovação humana obrigatória";
+    item.append(title,purpose,permissions);list.append(item);
+  });
+  const notice=document.createElement("p");
+  notice.className="note";
+  notice.textContent="Este é um plano. Nenhum agente foi executado e nenhuma alteração foi aplicada.";
+  output.append(heading,summary,list,notice);
+}
+$("#agentPlanForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("#planAgents"),status=$("#agentPlanStatus");
+  button.disabled=true;status.textContent="Montando plano…";
+  const lines=id=>$("#"+id).value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
+  const payload={
+    task_id:$("#agentTaskId").value.trim(),
+    target_system:$("#agentTargetSystem").value.trim(),
+    target_component:$("#agentTargetComponent").value.trim(),
+    source_evidence:lines("agentEvidence"),
+    environment:$("#agentEnvironment").value,
+    requested_operation:$("#agentOperation").value,
+    permission_scope:["read_only"],
+    acceptance_criteria:lines("agentCriteria"),
+    approval_required:true
+  };
+  try{
+    const headers={"Content-Type":"application/json"};
+    if(apiToken())headers.Authorization="Bearer "+apiToken();
+    const response=await fetch("/api/v1/agents/plan",{method:"POST",headers,body:JSON.stringify(payload)});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.detail||"Falha ao montar o plano.");
+    renderAgentPlan(result);status.textContent="Plano gerado · sem execução";
+  }catch(error){$("#agentPlanOutput").textContent=error.message;status.textContent="Não foi possível gerar o plano.";}
+  finally{button.disabled=false;}
 });
 
 async function boot(){
