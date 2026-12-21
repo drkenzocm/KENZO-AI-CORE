@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class InventoryItem(BaseModel):
@@ -19,6 +19,44 @@ class InventoryItem(BaseModel):
     owner: str = Field(default="", max_length=120)
     active: bool = True
     verified: bool = False
+
+
+class AutomationComponentInput(BaseModel):
+    """Evidence-aware description of one component in the target automation."""
+
+    component_id: str = Field(min_length=1, max_length=120)
+    target_system: str = Field(
+        default="CLINICA_MARKETING_MESTRE_UNIVERSAL", max_length=160
+    )
+    component_type: Literal[
+        "module", "agent", "workflow", "rule", "trigger",
+        "integration", "database", "output", "other"
+    ] = "other"
+    name: str = Field(min_length=1, max_length=200)
+    description: str = Field(default="", max_length=4000)
+    evidence_status: Literal["confirmed", "inferred", "not_recovered"] = "not_recovered"
+    evidence_source: str = Field(default="", max_length=1200)
+    environment: Literal["muse", "github", "external", "planned", "unknown"] = "unknown"
+    inputs: list[str] = Field(default_factory=list)
+    outputs: list[str] = Field(default_factory=list)
+    dependencies: list[str] = Field(default_factory=list)
+    triggers: list[str] = Field(default_factory=list)
+    rules: list[str] = Field(default_factory=list)
+    integrations: list[str] = Field(default_factory=list)
+    owner: str = Field(default="", max_length=120)
+    active: bool | None = None
+
+    @model_validator(mode="after")
+    def confirmed_components_require_evidence(self):
+        if self.evidence_status == "confirmed" and not self.evidence_source.strip():
+            raise ValueError("confirmed components require evidence_source")
+        return self
+
+
+class AutomationComponent(AutomationComponentInput):
+    """Immutable version of an automation component record."""
+
+    version: int = Field(ge=1)
 
 
 class AuditFinding(BaseModel):
