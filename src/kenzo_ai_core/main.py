@@ -15,6 +15,8 @@ from kenzo_ai_core.automation_map import (
 )
 from kenzo_ai_core.config import settings
 from kenzo_ai_core.contracts import (
+    AssistantRequest,
+    AssistantResponse,
     AuditReport,
     AutomationComponent,
     AutomationComponentInput,
@@ -22,6 +24,7 @@ from kenzo_ai_core.contracts import (
     MemoryRecord,
     MemoryRecordInput,
 )
+from kenzo_ai_core.llm import LLMNotConfigured, LLMProviderError, generate_completion
 from kenzo_ai_core.mcp_server import bearer_authorized, handle_rpc, local_call_tool
 from kenzo_ai_core.memory import list_memories, save_memory
 from kenzo_ai_core.orchestrator import Orchestrator
@@ -115,6 +118,23 @@ def pwa_asset(asset: str) -> FileResponse:
 def health() -> dict[str, str]:
     """Liveness check for deployment and monitoring."""
     return {"status": "healthy"}
+
+
+@app.post(
+    "/api/v1/assistant/consult",
+    response_model=AssistantResponse,
+    tags=["assistant"],
+    dependencies=[Depends(require_api_auth)],
+)
+def consult_assistant(request: AssistantRequest) -> AssistantResponse:
+    """Consult the configured model; this endpoint cannot modify the automation."""
+    try:
+        answer, model = generate_completion(request.prompt, request.context)
+    except LLMNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LLMProviderError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return AssistantResponse(provider=settings.llm_provider, model=model, answer=answer)
 
 
 @app.post(
