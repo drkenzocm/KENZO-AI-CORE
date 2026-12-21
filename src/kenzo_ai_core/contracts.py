@@ -59,6 +59,19 @@ class AutomationComponent(AutomationComponentInput):
     version: int = Field(ge=1)
 
 
+class AssistantRequest(BaseModel):
+    """A read-only consultation scoped to the user's automation."""
+
+    prompt: str = Field(min_length=1, max_length=6000)
+    context: str = Field(default="", max_length=12000)
+
+
+class AssistantResponse(BaseModel):
+    provider: str
+    model: str
+    answer: str
+
+
 class AuditFinding(BaseModel):
     code: str
     severity: Literal["info", "warning", "critical"]
