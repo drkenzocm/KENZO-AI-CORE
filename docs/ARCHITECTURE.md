@@ -8,6 +8,16 @@ O KENZO AI CORE será o núcleo de inteligência e orquestração do ecossistema
 
 O objetivo é manter um ciclo contínuo de diagnóstico, planejamento, melhoria e validação, com histórico auditável e controle do usuário. A arquitetura será independente de um único fornecedor de modelos.
 
+## 1A. Sistema-alvo: automação do usuário
+
+Este projeto NÃO é um framework genérico de agentes nem um assistente de programação independente. O KENZO AI CORE está sendo desenvolvido especificamente para trabalhar em conjunto com a automação principal do usuário: a **CLÍNICA MARKETING MESTRE UNIVERSAL**, atualmente organizada na plataforma MUSE e concebida como parte da evolução futura para o KENZO OS.
+
+A automação é o sistema de negócio principal; o KENZO AI CORE é sua camada especializada de inteligência, auditoria, memória, coordenação e evolução. O Core deve conhecer o propósito, os módulos, os especialistas, os conselhos, os fluxos, as regras, as integrações, os gatilhos, os dados e os resultados da automação — não apenas o código-fonte do próprio Core.
+
+A arquitetura deve ser orientada por um **Adaptador da Automação**, com conectores substituíveis para os mecanismos efetivamente disponíveis no MUSE (por exemplo, API, webhooks, MCP, exportações ou outros meios documentados). O Core não deve presumir acesso ao MUSE: primeiro descobrir, autenticar e testar a interface real; até lá, trabalhará com arquivos e especificações fornecidos pelo usuário, identificando claramente o que foi confirmado, inferido ou ainda não recuperado.
+
+Todas as análises, memórias, tarefas e propostas devem estar vinculadas ao sistema-alvo e aos seus componentes. O Core deve priorizar as necessidades dessa automação, e não melhorias genéricas que não contribuam para ela. Nenhuma alteração poderá ser aplicada diretamente no ambiente ativo sem mecanismo compatível, autorização, cópia de segurança, validação e rollback.
+
 ## 2. Regra inviolável: preservação funcional
 
 Toda evolução seguirá **PRESERVAR → APRIMORAR → VALIDAR**.
