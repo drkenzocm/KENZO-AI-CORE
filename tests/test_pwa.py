@@ -44,3 +44,5 @@ def test_pwa_js_uses_mcp_readonly_and_session_token() -> None:
     assert 'fetch("/mcp"' in js
     assert "sessionStorage" in js
     assert "localStorage" not in js
+    assert 'fetch("/api/v1/assistant/consult"' in js
+    assert "kenzo_api_token" in js

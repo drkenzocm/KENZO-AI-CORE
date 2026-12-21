@@ -17,6 +17,7 @@
 <div class="layout">
 <nav class="sidenav" aria-label="Navegação principal">
   <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="assistente">Assistente IA</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo · Fila 430</button>
   <button data-screen="mapa">Mapa da automação</button>
@@ -37,6 +38,18 @@
     </div>
     <h2>Ferramentas MCP (somente leitura)</h2>
     <ul id="toolsList" class="list"><li>Carregando via MCP…</li></ul>
+  </section>
+
+  <section id="screen-assistente" class="screen">
+    <h1>Assistente IA</h1>
+    <p class="lead">Converse com o KENZO AI CORE sobre a automação, auditorias e melhorias. Nesta etapa, a IA responde em modo de consulta: não altera o MUSE nem executa ações externas.</p>
+    <p class="note">Não inclua nomes, dados clínicos ou informações identificáveis de pacientes. O histórico desta conversa fica apenas nesta sessão do aplicativo.</p>
+    <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-message assistant">Olá. Sou o assistente do KENZO AI CORE. Posso analisar informações fornecidas e ajudar a planejar melhorias. A conexão com o modelo depende da configuração do servidor.</div></div>
+    <form id="assistantForm" class="assistant-form">
+      <label for="assistantPrompt">Sua mensagem</label>
+      <textarea id="assistantPrompt" rows="3" maxlength="6000" placeholder="Escreva sua solicitação..." required></textarea>
+      <div class="row"><button id="sendAssistant" class="primary" type="submit">Enviar para a IA</button><span id="assistantStatus" class="note" role="status">Consulta somente leitura</span></div>
+    </form>
   </section>
 
   <section id="screen-conselho" class="screen">
@@ -87,11 +100,15 @@
 
   <section id="screen-config" class="screen">
     <h1>Configuração</h1>
-    <label>Token MCP/API (opcional em desenvolvimento local)
-      <input id="tokenInput" type="password" autocomplete="off" placeholder="Cole o token gerado fora do chat">
+    <label>Token MCP (leitura da automação)
+      <input id="tokenInput" type="password" autocomplete="off" placeholder="Token MCP">
     </label>
-    <div class="row"><button class="primary" id="saveToken">Guardar nesta sessão</button><button id="clearToken">Apagar token</button></div>
-    <p class="note">O token fica só em sessionStorage deste navegador e some ao fechar a aba/app. Nunca envie token por chat nem grave no Git.</p>
+    <div class="row"><button class="primary" id="saveToken">Guardar token MCP</button><button id="clearToken">Apagar tokens desta sessão</button></div>
+    <label>Token API (assistente IA)
+      <input id="apiTokenInput" type="password" autocomplete="off" placeholder="Token da API">
+    </label>
+    <div class="row"><button class="primary" id="saveApiToken">Guardar token da API</button></div>
+    <p class="note">Os tokens ficam apenas em sessionStorage deste navegador e são apagados ao encerrar a sessão. Se o servidor usar a mesma credencial para API e MCP, o token MCP também será aceito pelo assistente. Nunca envie tokens por chat nem os grave no Git.</p>
     <h2>Instalar</h2>
     <p>Computador: ícone de instalação na barra do navegador. Smartphone: “Adicionar à tela inicial”. Depois do deploy HTTPS, o mesmo endereço vira o app nos dois.</p>
   </section>
@@ -99,6 +116,7 @@
 </div>
 <nav class="tabbar" aria-label="Navegação rápida">
   <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="assistente">IA</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo</button>
   <button data-screen="mapa">Mapa</button>
