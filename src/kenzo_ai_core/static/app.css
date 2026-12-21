@@ -21,3 +21,13 @@ input{width:100%;padding:12px;border:1px solid #b9c2bb;border-radius:10px;margin
 .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dde3de;padding:8px env(safe-area-inset-bottom)}
 .tabbar button{border:0;background:transparent;padding:9px 2px;font-size:.82rem}.tabbar button.active{color:var(--emerald);font-weight:800}
 .topbar{align-items:flex-start}.pill{display:none}}
+
+.chat-messages{display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:55vh;overflow:auto;padding:14px;background:#e9ede9;border:1px solid #dde3de;border-radius:14px;margin:18px 0}
+.chat-message{max-width:min(82%,720px);padding:12px 15px;border-radius:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.assistant{align-self:flex-start;background:#fff;border:1px solid #d9e1da}
+.chat-message.user{align-self:flex-end;background:var(--emerald);color:#fff}
+.chat-message.system{align-self:center;background:#fff4df;border:1px solid #d7b66c;color:#5c461e}
+.assistant-form{background:#fff;border:1px solid #dde3de;border-radius:14px;padding:16px}
+.assistant-form textarea{display:block;width:100%;resize:vertical;min-height:90px;margin-top:8px;padding:12px;font:inherit;border:1px solid #b9c2bb;border-radius:10px}
+.assistant-form button:disabled{opacity:.55;cursor:wait}
+@media(max-width:760px){.tabbar{grid-template-columns:repeat(6,1fr)}.chat-message{max-width:94%}}
