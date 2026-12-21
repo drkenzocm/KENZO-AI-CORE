@@ -8,6 +8,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from kenzo_ai_core import __version__
+from kenzo_ai_core.agent_registry import build_agent_plan, list_agent_profiles
 from kenzo_ai_core.assistant_context import build_assistant_context
 from kenzo_ai_core.automation_map import (
     list_component_history,
@@ -16,6 +17,9 @@ from kenzo_ai_core.automation_map import (
 )
 from kenzo_ai_core.config import settings
 from kenzo_ai_core.contracts import (
+    AgentPlan,
+    AgentProfile,
+    AgentTaskRequest,
     AssistantRequest,
     AssistantResponse,
     AuditReport,
@@ -119,6 +123,28 @@ def pwa_asset(asset: str) -> FileResponse:
 def health() -> dict[str, str]:
     """Liveness check for deployment and monitoring."""
     return {"status": "healthy"}
+
+
+@app.get(
+    "/api/v1/agents",
+    response_model=list[AgentProfile],
+    tags=["agents"],
+    dependencies=[Depends(require_api_auth)],
+)
+def get_agent_profiles() -> list[AgentProfile]:
+    """List the 12 specialized role profiles and their restricted permissions."""
+    return list_agent_profiles()
+
+
+@app.post(
+    "/api/v1/agents/plan",
+    response_model=AgentPlan,
+    tags=["agents"],
+    dependencies=[Depends(require_api_auth)],
+)
+def create_agent_plan(task: AgentTaskRequest) -> AgentPlan:
+    """Build a read-only multi-agent plan; this endpoint does not execute agents."""
+    return build_agent_plan(task)
 
 
 @app.post(

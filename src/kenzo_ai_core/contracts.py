@@ -104,3 +104,52 @@ class MemoryRecordInput(BaseModel):
 
 class MemoryRecord(MemoryRecordInput):
     version: int = Field(ge=1)
+
+
+class AgentTaskRequest(BaseModel):
+    """Governed task envelope shared by every specialized agent."""
+
+    task_id: str = Field(min_length=1, max_length=120)
+    target_system: str = Field(min_length=1, max_length=160)
+    target_component: str = Field(min_length=1, max_length=160)
+    source_evidence: list[str] = Field(default_factory=list)
+    environment: Literal["muse", "github", "external", "planned", "unknown"]
+    requested_operation: Literal[
+        "audit", "analyze", "research", "plan_improvement", "assess_integration"
+    ]
+    permission_scope: list[str] = Field(default_factory=lambda: ["read_only"])
+    acceptance_criteria: list[str] = Field(default_factory=list)
+    approval_required: bool = True
+
+
+class AgentProfile(BaseModel):
+    """Role and non-escalating permissions for one specialized agent."""
+
+    agent_id: str
+    name: str
+    responsibility: str
+    allowed_operations: list[str]
+    permission_scope: list[str]
+    writes_enabled: bool = False
+
+
+class AgentPlanStep(BaseModel):
+    """A proposed step in a read-only multi-agent workflow."""
+
+    agent_id: str
+    purpose: str
+    permission_scope: list[str]
+    mode: Literal["read_only", "proposal_only"] = "read_only"
+    requires_human_approval: bool = True
+
+
+class AgentPlan(BaseModel):
+    """Deterministic plan; it does not execute agents or modify external systems."""
+
+    task_id: str
+    target_system: str
+    target_component: str
+    environment: str
+    status: Literal["planned"] = "planned"
+    execution_mode: Literal["plan_only"] = "plan_only"
+    steps: list[AgentPlanStep]

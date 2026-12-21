@@ -83,6 +83,18 @@ Medir precisão dos diagnósticos, taxa de regressão, melhorias confirmadas, fa
 6. Adicionar pesquisa, desenvolvimento, segurança e demais papéis.
 7. Implementar avaliação, limites operacionais e observabilidade.
 
+
+## Estado implementado no repositório
+
+A primeira fundação executável do multiagente agora contém:
+- registro dos 12 perfis especializados e suas responsabilidades;
+- contratos tipados de tarefa e plano;
+- campos obrigatórios para sistema-alvo, componente-alvo e ambiente, além de evidências, permissões e critérios de aceitação;
+- planejador determinístico para auditoria, análise, pesquisa, planejamento de melhoria e avaliação de integração;
+- endpoints autenticados `GET /api/v1/agents` e `POST /api/v1/agents/plan`.
+
+**Limite atual:** o planejador monta um roteiro; ele ainda não delega chamadas a modelos, não executa os 12 agentes e não modifica sistemas. Todos os perfis têm `writes_enabled=false`; o papel Desenvolvedor só pode preparar uma proposta. Execução multiagente real, fila persistente, mensagens entre agentes, avaliação e aprovação de propostas continuam como etapas futuras.
+
 ## Critério de conclusão
 
 O sistema multiagente só será considerado operacional quando tarefas forem delegadas, rastreadas, limitadas, consolidadas e avaliadas por testes. A definição dos papéis neste documento não significa que os agentes já estejam implementados.
