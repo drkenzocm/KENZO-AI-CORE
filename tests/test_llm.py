@@ -68,7 +68,7 @@ def test_llm_adapter_sends_scoped_prompt_and_returns_answer(
     assert captured["authorization"] == "Bearer test-secret"
     assert captured["timeout"] == 45
     assert "Contexto provisório" in captured["payload"]["messages"][1]["content"]
-    assert "preservando" in captured["payload"]["messages"][0]["content"]
+    assert "preserving every existing capability" in captured["payload"]["messages"][0]["content"]
 
 
 def test_llm_adapter_is_disabled_without_provider() -> None:
