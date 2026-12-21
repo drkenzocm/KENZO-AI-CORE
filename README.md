@@ -76,4 +76,4 @@ docs/                    arquitetura, memória e multiagentes
 5. Segredos ficam em variáveis de ambiente ou cofres apropriados, nunca no Git.
 6. Ferramentas externas operam com permissões explícitas e mínimas.
 
-Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md) e [docs/AUTOMATION_MAP.md](docs/AUTOMATION_MAP.md).
+Consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MEMORY_PALACE.md](docs/MEMORY_PALACE.md), [docs/MULTI_AGENT_ARCHITECTURE.md](docs/MULTI_AGENT_ARCHITECTURE.md), [docs/MCP.md](docs/MCP.md) e [docs/DEPLOY.md](docs/DEPLOY.md) e [docs/AUTOMATION_MAP.md](docs/AUTOMATION_MAP.md), [docs/CROSS_PLATFORM_APP_ARCHITECTURE.md](docs/CROSS_PLATFORM_APP_ARCHITECTURE.md).
