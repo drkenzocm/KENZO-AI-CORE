@@ -8,6 +8,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from kenzo_ai_core import __version__
+from kenzo_ai_core.assistant_context import build_assistant_context
 from kenzo_ai_core.automation_map import (
     list_component_history,
     list_current_components,
@@ -129,7 +130,8 @@ def health() -> dict[str, str]:
 def consult_assistant(request: AssistantRequest) -> AssistantResponse:
     """Consult the configured model; this endpoint cannot modify the automation."""
     try:
-        answer, model = generate_completion(request.prompt, request.context)
+        context = build_assistant_context(request.prompt, request.context, DB_PATH)
+        answer, model = generate_completion(request.prompt, context)
     except LLMNotConfigured as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except LLMProviderError as exc:
