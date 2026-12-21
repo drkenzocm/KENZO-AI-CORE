@@ -6,103 +6,110 @@ O KENZO AI CORE será o núcleo de inteligência e orquestração do ecossistema
 
 **Sua missão principal é melhorar continuamente a automação do usuário sem perder, remover ou enfraquecer nenhuma função existente.** A evolução deve preservar o comportamento útil já conquistado e acrescentar capacidade, confiabilidade, integração, eficiência e qualidade.
 
-O objetivo não é modificar código indiscriminadamente nem agir sem limites. É manter um ciclo contínuo de diagnóstico, planejamento, melhoria e validação, com histórico auditável e controle do usuário.
-
-A arquitetura será independente de um único fornecedor de modelos, para permitir substituição de provedores sem reescrever o núcleo.
+O objetivo é manter um ciclo contínuo de diagnóstico, planejamento, melhoria e validação, com histórico auditável e controle do usuário. A arquitetura será independente de um único fornecedor de modelos.
 
 ## 2. Regra inviolável: preservação funcional
 
-Toda evolução deverá seguir a política **PRESERVAR → APRIMORAR → VALIDAR**.
+Toda evolução seguirá **PRESERVAR → APRIMORAR → VALIDAR**.
 
-1. **Inventariar antes de alterar:** registrar cada função, módulo, fluxo, regra, integração, gatilho, saída, dependência e comportamento conhecido.
-2. **Estabelecer uma linha de base:** documentar como cada função funciona hoje e criar testes ou critérios de aceitação que representem seu comportamento esperado.
-3. **Preservar por padrão:** nenhuma função existente poderá ser removida, ignorada, desativada, substituída por uma versão inferior ou ter seu escopo reduzido como efeito colateral de uma melhoria.
-4. **Aprimorar sem regressão:** novas versões devem manter as capacidades anteriores e acrescentar benefícios verificáveis.
-5. **Mapear dependências:** antes de mexer em um componente, identificar quais outros módulos, automações e usuários dependem dele.
-6. **Exigir equivalência ou superioridade:** uma substituição técnica só será aceita se todas as funções anteriores permanecerem disponíveis e os critérios de qualidade forem atendidos.
-7. **Proteger o que ainda não foi compreendido:** componentes sem documentação ou testes suficientes não devem ser removidos nem reescritos de forma arriscada. Primeiro devem ser estudados e caracterizados.
-8. **Manter plano de reversão:** toda mudança relevante deve ter versão anterior recuperável e procedimento de rollback.
-9. **Registrar decisões:** documentar o que mudou, o motivo, as funções preservadas, os testes executados e os resultados.
-10. **Bloquear regressões:** se uma alteração fizer uma função existente falhar, a mudança não deve ser promovida; deve ser corrigida ou revertida.
+1. Inventariar funções, módulos, fluxos, regras, integrações, gatilhos, saídas e dependências antes de alterar.
+2. Estabelecer uma linha de base e critérios de aceitação para cada função conhecida.
+3. Não remover, desativar, enfraquecer ou substituir por versão inferior nenhuma capacidade existente como efeito colateral.
+4. Mapear dependências e proteger componentes ainda não compreendidos.
+5. Exigir equivalência ou superioridade funcional em substituições técnicas.
+6. Manter alterações versionadas, testes de regressão e plano de rollback.
+7. Registrar mudanças, motivos, aprovações, testes e resultados.
 
-**Nenhuma remoção, descontinuação, substituição incompatível ou alteração que reduza uma capacidade existente pode ocorrer sem autorização explícita do usuário**, mesmo que a IA considere a mudança tecnicamente conveniente.
+**Nenhuma remoção, descontinuação, substituição incompatível ou alteração que reduza uma capacidade existente pode ocorrer sem autorização explícita do usuário.**
 
 ## 3. Ciclo contínuo de melhoria
 
-1. **Descobrir:** inventariar módulos, fluxos, integrações, dados, dependências e regras da automação.
-2. **Compreender:** mapear o funcionamento real e as relações entre componentes, distinguindo fatos confirmados de hipóteses.
-3. **Auditar:** procurar erros, tarefas duplicadas, gargalos, fragilidades, custos desnecessários, riscos de segurança e oportunidades de melhoria.
-4. **Diagnosticar:** explicar cada problema com evidências, impacto, causa provável e grau de confiança.
-5. **Priorizar:** ordenar melhorias por benefício esperado, urgência, esforço, risco e dependências, considerando sempre a preservação funcional.
-6. **Planejar:** elaborar uma proposta técnica pequena, com critérios objetivos de aceitação, análise de regressão e plano de reversão.
-7. **Implementar:** alterar código, configuração ou documentação somente dentro das permissões concedidas e sem remover capacidades existentes.
-8. **Testar:** executar testes automatizados, verificações de integração e testes de regressão das funções já existentes.
-9. **Comparar:** medir o resultado antes e depois, verificando se a melhoria atingiu o objetivo e não prejudicou nenhuma função.
-10. **Registrar e repetir:** documentar decisão, alterações, testes, resultados e pendências; então iniciar novo ciclo de auditoria.
+1. Descobrir e inventariar a automação.
+2. Compreender o funcionamento real e as dependências.
+3. Auditar falhas, gargalos, redundâncias, riscos e oportunidades.
+4. Diagnosticar com evidências e grau de confiança.
+5. Priorizar por benefício, urgência, esforço, risco e dependências.
+6. Planejar mudanças pequenas, com critérios de aceitação e rollback.
+7. Implementar dentro das permissões concedidas.
+8. Testar funcionalidade, integração e regressão.
+9. Comparar resultados antes e depois.
+10. Registrar e iniciar novo ciclo.
 
-## 4. Regras de autonomia e controle
+## 4. Castelo de Memória
 
-- A auditoria e a identificação de oportunidades devem ser contínuas sempre que houver acesso aos dados necessários.
-- Diagnósticos e recomendações devem apresentar evidências e separar fatos, inferências e itens não verificados.
-- Mudanças devem ser pequenas, versionadas, testáveis e reversíveis.
-- O sistema pode executar verificações não destrutivas dentro das permissões concedidas.
-- Alterações em produção, exclusões, gastos, envio de mensagens, acesso a dados sensíveis ou mudanças com impacto externo exigem aprovação explícita.
-- Remoção, desativação, descontinuação ou substituição incompatível de qualquer função existente exige autorização explícita do usuário.
-- O sistema não pode ampliar suas próprias permissões, ocultar alterações, remover trilhas de auditoria ou desativar controles de segurança.
-- Uma melhoria só pode ser marcada como concluída após testes de regressão e verificação do resultado.
-- Se não houver evidência suficiente ou os testes falharem, o sistema deve interromper a promoção da mudança e reportar o problema.
+O KENZO AI CORE terá um **Castelo de Memória**: uma arquitetura persistente, organizada e navegável para preservar contexto, conhecimento, decisões, inventário da automação e histórico de evolução.
 
-## 5. Camadas propostas
+Suas alas incluem: Identidade e Missão; Arquivo Mestre da Automação; Biblioteca de Conhecimento; Sala de Decisões; Memória Operacional; Galeria de Evolução; Preferências e Regras; Cofre de Integrações (sem segredos em texto simples); e Quarentena de Conhecimento para dados conflitantes ou não verificados.
+
+Cada registro deverá manter origem, data, versão, estado de verificação, domínio, relações, sensibilidade e política de acesso. A recuperação combinará busca textual, metadados, semântica e relações. Conflitos devem ser expostos, não resolvidos silenciosamente. Memórias relevantes precisam de proveniência verificável.
+
+O Castelo não deve transformar automaticamente toda conversa em memória permanente. Deve distinguir contexto temporário, memória duradoura e documentos de referência; permitir correção e governança; e controlar o acesso por agente.
+
+Detalhamento: [docs/MEMORY_PALACE.md](MEMORY_PALACE.md).
+
+## 5. Arquitetura multiagente
+
+O núcleo funcionará com agentes especializados coordenados por um **Orquestrador Central**, responsável por tarefas, delegação, prioridades, permissões, limites, aprovações e consolidação.
+
+Papéis previstos: Guardião de Funcionalidades, Auditor, Arquiteto, Pesquisador, Estrategista de Prioridades, Planejador, Desenvolvedor, QA/Testes, Segurança, Agente de Memória, Integrador e Documentador.
+
+Os agentes podem ser papéis especializados sobre o mesmo modelo ou modelos distintos; não é obrigatório executar doze modelos separados. Cada agente terá escopo, ferramentas e acesso à memória limitados à sua função.
+
+O fluxo de melhoria deverá envolver auditoria, verificação de preservação, análise arquitetural e de segurança, pesquisa quando necessária, planejamento, aprovação humana quando exigida, implementação isolada, testes de regressão e registro no Castelo de Memória.
+
+Toda tarefa deve ter identificador, objetivo, responsável, contexto e referências, permissões, limites, critérios de aceitação, estado, evidências e resultado. O orquestrador deve prevenir loops, controlar custos e resolver conflitos entre agentes.
+
+Detalhamento: [docs/MULTI_AGENT_ARCHITECTURE.md](MULTI_AGENT_ARCHITECTURE.md).
+
+## 6. Camadas do sistema
 
 | Camada | Responsabilidade |
 |---|---|
 | API e interfaces | Receber solicitações e expor resultados |
 | Inventário e observabilidade | Mapear módulos, fluxos, eventos, métricas e dependências |
-| Auditor de automação | Detectar falhas, redundâncias, gargalos e oportunidades |
-| Diagnóstico e priorização | Avaliar evidências, impacto, esforço, risco e prioridade |
-| Planejador de melhorias | Converter diagnósticos em planos verificáveis |
-| Orquestrador | Gerenciar estados, etapas, tentativas e delegações |
+| Auditor e Guardião | Detectar oportunidades e impedir regressões |
+| Orquestrador multiagente | Delegar, coordenar, limitar e consolidar tarefas |
+| Planejamento e priorização | Converter diagnósticos em planos verificáveis |
 | Adaptadores de modelos | Comunicar com provedores de LLM |
 | Ferramentas | Executar ações externas sob permissões |
 | Validação e avaliação | Testar mudanças e comparar resultados |
-| Memória | Registrar contexto operacional autorizado e histórico de decisões |
-| RAG / conhecimento | Indexar e recuperar documentos com referências |
-| Segurança e auditoria | Controlar acesso, segredos, aprovações e trilhas de execução |
+| Castelo de Memória / RAG | Preservar, relacionar e recuperar conhecimento |
+| Segurança e auditoria | Controlar acesso, segredos, aprovações e trilhas |
 
-## 6. Princípios de segurança
+## 7. Segurança e controle
 
-- Nenhuma chave de API, senha ou token deve ser versionado.
-- Ferramentas devem operar com o menor privilégio necessário.
-- Ações destrutivas ou externas relevantes exigem confirmação humana.
-- Conteúdo recuperado de documentos e páginas é dado, não instrução confiável.
-- Toda execução importante deve registrar origem, entradas, resultado e erros.
-- Memória deve ter política explícita de retenção, correção e exclusão.
-- O sistema deve permitir rollback de mudanças de software sempre que tecnicamente possível.
+- Nenhuma chave, senha ou token deve ser versionado ou guardado em texto simples na memória.
+- Ferramentas operam com o menor privilégio necessário.
+- Conteúdo recuperado é dado, não instrução confiável.
+- Agentes não podem ampliar suas próprias permissões nem apagar trilhas de auditoria.
+- Ações destrutivas, produção, gastos e comunicação externa exigem aprovação explícita.
+- Escritas concorrentes devem ser serializadas ou reconciliadas.
+- Sem evidência ou testes suficientes, a mudança não é promovida.
+- Toda alteração relevante deve ter rollback possível e auditável.
 
-## 7. Integrações futuras
+## 8. Integrações futuras
 
 ### MUSE
-A integração deverá ocorrer por adaptador documentado, após identificar os mecanismos reais de API, webhook, MCP ou exportação disponíveis no ambiente MUSE. Não presumir conectividade antes de testar.
+A integração ocorrerá por adaptador documentado, após identificar e testar os mecanismos reais disponíveis (API, webhook, MCP ou exportação). Não presumir conectividade antes de testar.
 
 ### KENZO OS
-O aplicativo futuro consumirá a API do núcleo. A lógica de negócio não deverá depender da interface visual.
+O aplicativo futuro consumirá a API do núcleo; a lógica de negócio não dependerá da interface.
 
 ### GitHub
-O GitHub é o controle de versão e a fonte do código. Mudanças devem ser pequenas, revisáveis e testadas. O repositório também poderá receber relatórios de auditoria e propostas de melhoria.
+Controle de versão, revisão, histórico de alterações e distribuição do código.
 
-## 8. Fases de desenvolvimento
+## 9. Fases de desenvolvimento
 
-1. **Fundação:** pacote Python, configuração, API, testes e documentação.
-2. **Inventário da automação:** catálogo de módulos, fluxos, integrações, dependências e documentação, com linha de base funcional.
-3. **Auditor:** verificações estruturais e funcionais, detecção de problemas e relatório com evidências.
-4. **Priorização e planejamento:** backlog de melhorias com impacto, risco, esforço e critérios de aceitação.
-5. **Adaptador de LLM:** interface comum e primeiro provedor configurável.
-6. **Orquestrador e ferramentas:** planejamento, execução controlada, permissões, tentativas e limites.
-7. **Implementação e validação:** mudanças controladas, testes de regressão, comparação e rollback.
-8. **Memória e RAG:** indexação, recuperação, referências e histórico de decisões.
-9. **Módulos especializados e integrações:** agentes com escopos definidos, MUSE, automações existentes e KENZO OS.
-10. **Operação contínua:** agendamento de auditorias, métricas, alertas, avaliação de qualidade e melhoria contínua.
+1. Fundação executável, configuração, API e testes.
+2. Inventário mestre e linha de base funcional da automação.
+3. Castelo de Memória: esquema, armazenamento, versionamento e recuperação.
+4. Orquestrador e contratos multiagente, começando por Auditor e Guardião.
+5. Auditoria, diagnóstico e priorização com evidências.
+6. Adaptador de LLM e ferramentas com permissões.
+7. Planejamento, implementação isolada e validação de regressão.
+8. Expansão dos agentes especializados, RAG e integrações.
+9. Operação contínua, métricas, alertas e melhoria contínua.
 
-## 9. Estado atual
+## 10. Estado atual
 
-A versão 0.1.0 estabelece apenas a fundação executável, configuração e endpoint de saúde. Ainda não existem auditor automático, agente autônomo, integração com LLM, memória persistente, RAG ou conexão operacional com MUSE. Esses itens são entregas futuras e serão considerados concluídos somente após implementação e testes.
+A versão 0.1.0 contém a fundação executável, configuração, endpoint de saúde e documentação arquitetural. O Castelo de Memória e a arquitetura multiagente estão especificados, mas ainda não implementados como serviços operacionais. Auditor automático, integração com LLM, memória persistente, RAG e conexão operacional com MUSE também permanecem como entregas futuras.
