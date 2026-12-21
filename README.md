@@ -11,10 +11,13 @@ O projeto está sendo desenvolvido incrementalmente, com preservação funcional
 - Mapa Mestre da Automação com componentes versionados e estados de evidência CONFIRMADO, INFERIDO e NÃO RECUPERADO; ainda depende de dados reais/exportações do MUSE.
 - Proteção contra sobrescrita silenciosa de um identificador de inventário.
 - Orquestrador inicial que coordena Guardião e Auditor.
+- Registro executável de 12 perfis multiagentes e planejador determinístico em modo plan-only; ainda não são 12 agentes de IA em execução.
 - Auditoria de lacunas de documentação e verificação da linha de base.
-- Castelo de Memória em primeira implementação: armazenamento SQLite versionado e API de leitura/gravação; busca semântica, permissões granulares e RAG ainda serão implementados.
+- Castelo de Memória em primeira implementação: armazenamento SQLite versionado; o assistente recupera a última versão elegível, excluindo memórias sensíveis e fora do escopo. Busca semântica/RAG ainda não implementados.
+- PWA responsiva para computador e smartphone, com painel e conversa do Assistente IA conectada ao endpoint autenticado; empacotamento desktop/mobile nativo e deploy ainda pendentes.
+- Adaptador LLM compatível com OpenAI Chat Completions, desativado por padrão; não há provedor configurado nem custo/chamada real até o proprietário ativar.
 - Camada MCP Streamable HTTP integrada (`POST /mcp`), somente leitura/auditoria, com autenticação Bearer; deploy ainda não realizado (preparação em [docs/DEPLOY.md](docs/DEPLOY.md)).
-- Integração operacional com MUSE e conexão com LLM ainda não implementadas; o Core não tem acesso comprovado ao ambiente ativo da automação.
+- Integração operacional com MUSE ainda não implementada; o Core não tem acesso comprovado ao ambiente ativo da automação. O adaptador LLM existe, mas permanece desativado até configuração segura.
 
 **Importante:** a auditoria atual analisa somente os itens cadastrados. Um inventário vazio não significa que a automação foi auditada; o sistema retorna um alerta explícito. Não há alterações automáticas na automação.
 
@@ -41,6 +44,9 @@ A API ficará disponível em `http://127.0.0.1:8000`. Documentação interativa:
 - `POST /api/v1/inventory` — registra uma capacidade; IDs duplicados retornam conflito, sem sobrescrever o registro.
 - `GET /api/v1/inventory` — lista o inventário persistido.
 - `POST /api/v1/audit` — executa a auditoria dos itens cadastrados, sem modificar a automação.
+- `POST /api/v1/assistant/consult` — consulta o modelo configurado com contexto elegível do inventário, Mapa Mestre e Castelo de Memória; somente leitura.
+- `GET /api/v1/agents` — lista os 12 perfis especializados e suas permissões.
+- `POST /api/v1/agents/plan` — monta um plano multiagente determinístico, sem executar os agentes.
 - `POST /api/v1/automation/components` — registra uma versão de componente com fonte e estado da evidência.
 - `GET /api/v1/automation/components` — lista componentes atuais; `?component_id=...` recupera o histórico.
 - `POST /api/v1/memories` — grava uma memória com proveniência; repetir o mesmo ID cria nova versão sem apagar o histórico.
