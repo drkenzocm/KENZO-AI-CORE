@@ -24,10 +24,10 @@ def save_component(
     """Append a version; never overwrite or delete an earlier component record."""
     with closing(_connect(db_path)) as connection, connection:
         row = connection.execute(
-                "SELECT COALESCE(MAX(version), 0) FROM automation_components "
-                "WHERE component_id = ?",
-                (component.component_id,),
-            ).fetchone()
+            "SELECT COALESCE(MAX(version), 0) FROM automation_components "
+            "WHERE component_id = ?",
+            (component.component_id,),
+        ).fetchone()
         version = int(row[0]) + 1
         stored = AutomationComponent(**component.model_dump(), version=version)
         connection.execute(
