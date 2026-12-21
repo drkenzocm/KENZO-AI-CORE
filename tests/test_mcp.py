@@ -37,6 +37,7 @@ def test_mcp_initialize_and_tools_list(client: TestClient) -> None:
     assert names == [
         "kenzo_health",
         "kenzo_list_inventory",
+        "kenzo_list_automation_map",
         "kenzo_list_memories",
         "kenzo_run_audit",
     ]
