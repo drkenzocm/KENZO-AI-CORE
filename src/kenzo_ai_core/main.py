@@ -74,6 +74,27 @@ def health() -> dict[str, str]:
 
 
 @app.post(
+    "/api/v1/assistant/consult",
+    response_model=AssistantResponse,
+    tags=["assistant"],
+    dependencies=[Depends(require_api_auth)],
+)
+def consult_assistant(request: AssistantRequest) -> AssistantResponse:
+    """Consult the configured model; this endpoint cannot modify the automation."""
+    try:
+        answer, model = generate_completion(request.prompt, request.context)
+    except LLMNotConfigured as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except LLMProviderError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return AssistantResponse(
+        provider=settings.llm_provider,
+        model=model,
+        answer=answer,
+    )
+
+
+@app.post(
     "/api/v1/inventory",
     response_model=InventoryItem,
     status_code=201,
