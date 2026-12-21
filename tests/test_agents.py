@@ -1,3 +1,4 @@
+import sqlite3
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -24,6 +25,12 @@ def test_auditor_reports_missing_baseline_details() -> None:
     assert "BASELINE_NOT_VERIFIED" in codes
 
 
+def test_auditor_warns_when_inventory_is_empty() -> None:
+    report = Orchestrator().run_inventory_audit([])
+    assert report.status == "completed"
+    assert report.findings[0].code == "INVENTORY_EMPTY"
+
+
 def test_inventory_storage_is_persistent_and_does_not_overwrite(tmp_path: Path) -> None:
     db = tmp_path / "inventory.db"
     item = InventoryItem(id="m1", name="Module 1")
@@ -31,7 +38,7 @@ def test_inventory_storage_is_persistent_and_does_not_overwrite(tmp_path: Path) 
     assert list_inventory(db) == [item]
     try:
         save_inventory_item(item, db)
-    except Exception:
+    except sqlite3.IntegrityError:
         pass
     else:
         raise AssertionError("Duplicate IDs must not overwrite an existing inventory item")
