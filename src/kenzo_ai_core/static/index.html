@@ -100,11 +100,15 @@
 
   <section id="screen-config" class="screen">
     <h1>Configuração</h1>
-    <label>Token MCP/API (opcional em desenvolvimento local)
-      <input id="tokenInput" type="password" autocomplete="off" placeholder="Cole o token gerado fora do chat">
+    <label>Token MCP (leitura da automação)
+      <input id="tokenInput" type="password" autocomplete="off" placeholder="Token MCP">
     </label>
-    <div class="row"><button class="primary" id="saveToken">Guardar nesta sessão</button><button id="clearToken">Apagar token</button></div>
-    <p class="note">O token fica só em sessionStorage deste navegador e some ao fechar a aba/app. Nunca envie token por chat nem grave no Git.</p>
+    <div class="row"><button class="primary" id="saveToken">Guardar token MCP</button><button id="clearToken">Apagar tokens desta sessão</button></div>
+    <label>Token API (assistente IA)
+      <input id="apiTokenInput" type="password" autocomplete="off" placeholder="Token da API">
+    </label>
+    <div class="row"><button class="primary" id="saveApiToken">Guardar token da API</button></div>
+    <p class="note">Os tokens ficam apenas em sessionStorage deste navegador e são apagados ao encerrar a sessão. Se o servidor usar a mesma credencial para API e MCP, o token MCP também será aceito pelo assistente. Nunca envie tokens por chat nem os grave no Git.</p>
     <h2>Instalar</h2>
     <p>Computador: ícone de instalação na barra do navegador. Smartphone: “Adicionar à tela inicial”. Depois do deploy HTTPS, o mesmo endereço vira o app nos dois.</p>
   </section>
@@ -112,6 +116,7 @@
 </div>
 <nav class="tabbar" aria-label="Navegação rápida">
   <button data-screen="hoje" class="active">Hoje</button>
+  <button data-screen="assistente">IA</button>
   <button data-screen="conselho">Conselho</button>
   <button data-screen="conteudo">Conteúdo</button>
   <button data-screen="mapa">Mapa</button>
