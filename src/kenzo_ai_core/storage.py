@@ -22,12 +22,11 @@ def _connect(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
 
 def save_inventory_item(item: InventoryItem, db_path: Path = DEFAULT_DB) -> None:
     """Insert a new item; never silently overwrite an existing capability."""
-    with closing(_connect(db_path)) as connection:
-        with connection:
-            connection.execute(
-                "INSERT INTO inventory (item_id, payload) VALUES (?, ?)",
-                (item.id, item.model_dump_json()),
-            )
+    with closing(_connect(db_path)) as connection, connection:
+        connection.execute(
+            "INSERT INTO inventory (item_id, payload) VALUES (?, ?)",
+            (item.id, item.model_dump_json()),
+        )
 
 
 def list_inventory(db_path: Path = DEFAULT_DB) -> list[InventoryItem]:
